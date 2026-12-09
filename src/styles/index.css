@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #252630 #0c0d12;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0c0d12;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #252630;
+    border-radius: 3px;
+  }
+
+  body {
+    background-color: #0c0d12;
+    color: #ececf1;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    user-select: none;
+  }
+}
+
+.selectable {
+  user-select: text;
+}
+
+@keyframes drop-scan {
+  from { transform: translateY(0); opacity: 0.35; }
+  50% { opacity: 1; }
+  to { transform: translateY(340px); opacity: 0.35; }
+}
+
+@keyframes upload-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes selection-enter {
+  from { opacity: 0; transform: translateY(7px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.drop-scan-beam { animation: drop-scan 1.4s ease-in-out infinite alternate; }
+.drop-upload-bounce { animation: upload-bounce 900ms ease-in-out infinite; }
+.file-selection-enter { animation: selection-enter 220ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,48 @@
+name: Bug report
+description: Report a reproducible application issue or false positive.
+title: "[Bug]: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Do not upload analyzed files, live malware, API keys, private reports,
+        or URLs containing credentials/query tokens. Use a SHA-256 hash for a
+        sample reference and redact personal paths and identifiers.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the result and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include steps using benign or synthetic data only.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 104Defender version
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: Sample SHA-256 (optional)
+      description: Hash only. Do not attach or link to the file.
+  - type: textarea
+    id: report
+    attributes:
+      label: Sanitized report details (optional)
+      description: Remove usernames, local paths, secrets, and URL query values before sharing.
+      render: text
