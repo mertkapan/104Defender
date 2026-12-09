@@ -434,7 +434,10 @@ fn encrypted_zip_decryption_reveals_obfuscated_trojan_and_blocks_wrong_password(
         evidence: &[],
         limitations: &[],
     });
-    assert_eq!(v_unlocked.category, VerdictCategory::Malicious);
+    // The decrypted script yields one content-derived signal source. Keep the
+    // verdict suspicious until an independent provider or analysis source
+    // corroborates it instead of overclaiming a confirmed malicious verdict.
+    assert_eq!(v_unlocked.category, VerdictCategory::Suspicious);
     let ta = v_unlocked
         .trojan_assessment
         .expect("trojan assessment present");
@@ -543,7 +546,9 @@ fn synthetic_game_mod_is_distinguished_from_real_trojan_stealer() {
         evidence: &[],
         limitations: &[],
     });
-    assert_eq!(v_trojan.category, VerdictCategory::Malicious);
+    // YARA and code findings both originate from the same synthetic content,
+    // so they count as one source and cannot independently confirm MALICIOUS.
+    assert_eq!(v_trojan.category, VerdictCategory::Suspicious);
     assert!(v_trojan.trojan_assessment.unwrap().trojan_detected);
 }
 
