@@ -72,6 +72,9 @@ assert.equal(getTranslations("unknown").nav.newAnalysis, getTranslations("en").n
 assert.equal(verdictDisplay("MALICIOUS", "unknown").label, verdictDisplay("MALICIOUS", "en").label);
 assert.equal(localizeText("tr", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Yapay Zekâ Sağlayıcıları");
 assert.equal(localizeText("es", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Proveedores de IA");
+assert.equal(localizeText("es", "No network indicators extracted", "Ağ göstergesi çıkarılmadı"), "No se extrajeron indicadores de red");
 assert.equal(localizeText("ja", "PE Structure", "PE Yapısı"), "PE 構造");
+assert.equal(localizeText("ja", "critical", "Kritik"), "重大");
 assert.equal(localizeText("ar", "Supporting False-Positive Context", "Yanlış Alarmı Destekleyen İzler"), "مؤشرات تدعم احتمال الإنذار الكاذب");
+assert.equal(localizeText("ar", "Raw Technical Report Data", "Ham Teknik Rapor Verileri"), "بيانات التقرير التقني الخام");
 console.log(`Validated ${languages.length} locale catalogs, settings/report copy, safety notices, verdicts, and date locales.`);

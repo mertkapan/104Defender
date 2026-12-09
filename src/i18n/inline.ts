@@ -153,6 +153,120 @@ const commonUiPhrases = [
   "Cancel",
 ] as const;
 
+const reportUiPhrases = [
+  "No high-risk behavioral clusters identified.",
+  "No direct indicators of personal data targeting found.",
+  "No network indicators extracted",
+  "indicator(s) extracted",
+  "Indicator",
+  "Source",
+  "Context",
+  "CAPA Capabilities",
+  "normalized evidence item(s)",
+  "Note:",
+  "Not queried or not found",
+  "VirusTotal data unavailable for this target.",
+  "Unknown language",
+  "Raw Technical Report Data",
+  "critical",
+  "high",
+  "medium",
+  "low",
+] as const;
+
+const reportUiText: Partial<Record<Language, Record<string, string>>> = {
+  es: {
+    "No high-risk behavioral clusters identified.": "No se identificaron grupos de comportamiento de alto riesgo.",
+    "No direct indicators of personal data targeting found.": "No se encontraron indicadores directos de recopilación de datos personales.",
+    "No network indicators extracted": "No se extrajeron indicadores de red",
+    "indicator(s) extracted": "indicador(es) extraído(s)", Indicator: "Indicador", Source: "Origen", Context: "Contexto",
+    "CAPA Capabilities": "Capacidades de CAPA", "normalized evidence item(s)": "elementos de evidencia normalizados",
+    "Note:": "Nota:", "Not queried or not found": "No consultado o sin resultados",
+    "VirusTotal data unavailable for this target.": "No hay datos de VirusTotal para este objetivo.", "Unknown language": "Idioma desconocido",
+    "Raw Technical Report Data": "Datos técnicos sin procesar", critical: "crítico", high: "alto", medium: "medio", low: "bajo",
+  },
+  fr: {
+    "No high-risk behavioral clusters identified.": "Aucun groupe de comportements à haut risque n’a été identifié.",
+    "No direct indicators of personal data targeting found.": "Aucun indice direct de ciblage de données personnelles n’a été trouvé.",
+    "No network indicators extracted": "Aucun indicateur réseau extrait", "indicator(s) extracted": "indicateur(s) extrait(s)",
+    Indicator: "Indicateur", Source: "Source", Context: "Contexte", "CAPA Capabilities": "Capacités CAPA",
+    "normalized evidence item(s)": "élément(s) de preuve normalisé(s)", "Note:": "Remarque:", "Not queried or not found": "Non interrogé ou introuvable",
+    "VirusTotal data unavailable for this target.": "Données VirusTotal indisponibles pour cette cible.", "Unknown language": "Langage inconnu",
+    "Raw Technical Report Data": "Données techniques brutes", critical: "critique", high: "élevé", medium: "moyen", low: "faible",
+  },
+  de: {
+    "No high-risk behavioral clusters identified.": "Keine Verhaltensmuster mit hohem Risiko erkannt.",
+    "No direct indicators of personal data targeting found.": "Keine direkten Hinweise auf das gezielte Erfassen personenbezogener Daten gefunden.",
+    "No network indicators extracted": "Keine Netzwerkindikatoren extrahiert", "indicator(s) extracted": "Indikator(en) extrahiert",
+    Indicator: "Indikator", Source: "Quelle", Context: "Kontext", "CAPA Capabilities": "CAPA-Fähigkeiten",
+    "normalized evidence item(s)": "normalisierte Belege", "Note:": "Hinweis:", "Not queried or not found": "Nicht abgefragt oder nicht gefunden",
+    "VirusTotal data unavailable for this target.": "Keine VirusTotal-Daten für dieses Ziel verfügbar.", "Unknown language": "Unbekannte Sprache",
+    "Raw Technical Report Data": "Unverarbeitete technische Berichtsdaten", critical: "kritisch", high: "hoch", medium: "mittel", low: "niedrig",
+  },
+  "pt-BR": {
+    "No high-risk behavioral clusters identified.": "Nenhum grupo de comportamento de alto risco foi identificado.",
+    "No direct indicators of personal data targeting found.": "Nenhum indício direto de coleta direcionada de dados pessoais foi encontrado.",
+    "No network indicators extracted": "Nenhum indicador de rede extraído", "indicator(s) extracted": "indicador(es) extraído(s)",
+    Indicator: "Indicador", Source: "Origem", Context: "Contexto", "CAPA Capabilities": "Recursos do CAPA",
+    "normalized evidence item(s)": "item(ns) de evidência normalizado(s)", "Note:": "Observação:", "Not queried or not found": "Não consultado ou não encontrado",
+    "VirusTotal data unavailable for this target.": "Dados do VirusTotal indisponíveis para este alvo.", "Unknown language": "Idioma desconhecido",
+    "Raw Technical Report Data": "Dados técnicos brutos do relatório", critical: "crítico", high: "alto", medium: "médio", low: "baixo",
+  },
+  it: {
+    "No high-risk behavioral clusters identified.": "Non sono stati identificati gruppi di comportamenti ad alto rischio.",
+    "No direct indicators of personal data targeting found.": "Nessun indicatore diretto di acquisizione mirata di dati personali.",
+    "No network indicators extracted": "Nessun indicatore di rete estratto", "indicator(s) extracted": "indicatore/i estratto/i",
+    Indicator: "Indicatore", Source: "Fonte", Context: "Contesto", "CAPA Capabilities": "Funzionalità CAPA",
+    "normalized evidence item(s)": "elemento/i di prova normalizzato/i", "Note:": "Nota:", "Not queried or not found": "Non interrogato o non trovato",
+    "VirusTotal data unavailable for this target.": "Dati VirusTotal non disponibili per questo obiettivo.", "Unknown language": "Lingua sconosciuta",
+    "Raw Technical Report Data": "Dati tecnici grezzi del rapporto", critical: "critico", high: "alto", medium: "medio", low: "basso",
+  },
+  ru: {
+    "No high-risk behavioral clusters identified.": "Группы поведения высокого риска не обнаружены.",
+    "No direct indicators of personal data targeting found.": "Прямых признаков целевого сбора персональных данных не обнаружено.",
+    "No network indicators extracted": "Сетевые индикаторы не извлечены", "indicator(s) extracted": "извлечено индикаторов",
+    Indicator: "Индикатор", Source: "Источник", Context: "Контекст", "CAPA Capabilities": "Возможности CAPA",
+    "normalized evidence item(s)": "нормализованных элементов доказательств", "Note:": "Примечание:", "Not queried or not found": "Не запрашивалось или не найдено",
+    "VirusTotal data unavailable for this target.": "Данные VirusTotal для этого объекта недоступны.", "Unknown language": "Неизвестный язык",
+    "Raw Technical Report Data": "Необработанные технические данные отчёта", critical: "критический", high: "высокий", medium: "средний", low: "низкий",
+  },
+  "zh-CN": {
+    "No high-risk behavioral clusters identified.": "未发现高风险行为簇。", "No direct indicators of personal data targeting found.": "未发现直接针对个人数据的迹象。",
+    "No network indicators extracted": "未提取到网络指标", "indicator(s) extracted": "个指标已提取", Indicator: "指标", Source: "来源", Context: "上下文",
+    "CAPA Capabilities": "CAPA 功能", "normalized evidence item(s)": "条标准化证据", "Note:": "备注：", "Not queried or not found": "未查询或未找到",
+    "VirusTotal data unavailable for this target.": "此目标暂无 VirusTotal 数据。", "Unknown language": "未知语言", "Raw Technical Report Data": "原始技术报告数据",
+    critical: "严重", high: "高", medium: "中", low: "低",
+  },
+  ja: {
+    "No high-risk behavioral clusters identified.": "高リスクの動作クラスターは検出されませんでした。", "No direct indicators of personal data targeting found.": "個人データを直接狙う兆候は見つかりませんでした。",
+    "No network indicators extracted": "ネットワーク指標は抽出されませんでした", "indicator(s) extracted": "件の指標を抽出", Indicator: "指標", Source: "ソース", Context: "コンテキスト",
+    "CAPA Capabilities": "CAPA の機能", "normalized evidence item(s)": "件の正規化された証拠", "Note:": "注記:", "Not queried or not found": "未照会または見つかりません",
+    "VirusTotal data unavailable for this target.": "この対象の VirusTotal データはありません。", "Unknown language": "不明な言語", "Raw Technical Report Data": "未加工の技術レポートデータ",
+    critical: "重大", high: "高", medium: "中", low: "低",
+  },
+  ko: {
+    "No high-risk behavioral clusters identified.": "고위험 동작 그룹이 발견되지 않았습니다.", "No direct indicators of personal data targeting found.": "개인 데이터를 직접 표적으로 삼는 징후가 발견되지 않았습니다.",
+    "No network indicators extracted": "네트워크 지표가 추출되지 않았습니다", "indicator(s) extracted": "개 지표 추출", Indicator: "지표", Source: "출처", Context: "맥락",
+    "CAPA Capabilities": "CAPA 기능", "normalized evidence item(s)": "개의 정규화된 증거 항목", "Note:": "참고:", "Not queried or not found": "조회되지 않았거나 찾을 수 없음",
+    "VirusTotal data unavailable for this target.": "이 대상의 VirusTotal 데이터를 사용할 수 없습니다.", "Unknown language": "알 수 없는 언어", "Raw Technical Report Data": "원시 기술 보고서 데이터",
+    critical: "심각", high: "높음", medium: "보통", low: "낮음",
+  },
+  hi: {
+    "No high-risk behavioral clusters identified.": "कोई उच्च-जोखिम व्यवहार समूह नहीं मिला।", "No direct indicators of personal data targeting found.": "व्यक्तिगत डेटा को सीधे निशाना बनाने के संकेत नहीं मिले।",
+    "No network indicators extracted": "कोई नेटवर्क संकेतक नहीं निकाला गया", "indicator(s) extracted": "संकेतक निकाले गए", Indicator: "संकेतक", Source: "स्रोत", Context: "संदर्भ",
+    "CAPA Capabilities": "CAPA क्षमताएँ", "normalized evidence item(s)": "सामान्यीकृत साक्ष्य आइटम", "Note:": "नोट:", "Not queried or not found": "क्वेरी नहीं की गई या नहीं मिला",
+    "VirusTotal data unavailable for this target.": "इस लक्ष्य के लिए VirusTotal डेटा उपलब्ध नहीं है।", "Unknown language": "अज्ञात भाषा", "Raw Technical Report Data": "कच्चा तकनीकी रिपोर्ट डेटा",
+    critical: "गंभीर", high: "उच्च", medium: "मध्यम", low: "कम",
+  },
+  ar: {
+    "No high-risk behavioral clusters identified.": "لم تُكتشف مجموعات سلوك عالية الخطورة.", "No direct indicators of personal data targeting found.": "لم تُعثر على مؤشرات مباشرة لاستهداف البيانات الشخصية.",
+    "No network indicators extracted": "لم تُستخرج مؤشرات شبكة", "indicator(s) extracted": "مؤشرًا مستخرجًا", Indicator: "المؤشر", Source: "المصدر", Context: "السياق",
+    "CAPA Capabilities": "إمكانات CAPA", "normalized evidence item(s)": "عنصر دليل مُوحّد", "Note:": "ملاحظة:", "Not queried or not found": "لم يُستعلم عنه أو لم يُعثر عليه",
+    "VirusTotal data unavailable for this target.": "بيانات VirusTotal غير متاحة لهذا الهدف.", "Unknown language": "لغة غير معروفة", "Raw Technical Report Data": "بيانات التقرير التقني الخام",
+    critical: "حرج", high: "مرتفع", medium: "متوسط", low: "منخفض",
+  },
+};
+
 export function localizeText(language: Language, english: string, turkish: string): string {
   const settingsIndex = settingsPhraseIndex.get(english);
   if (settingsIndex !== undefined) {
@@ -166,6 +280,8 @@ export function localizeText(language: Language, english: string, turkish: strin
   }
   const commonTranslation = commonUiText[language]?.[english];
   if (commonTranslation) return commonTranslation;
+  const reportTranslation = reportUiText[language]?.[english];
+  if (reportTranslation) return reportTranslation;
   return language === "tr" ? turkish : english;
 }
 
@@ -181,7 +297,8 @@ export function getInlineLocaleCoverage(language: Language): { translated: numbe
     translated:
       settingsPhrases.filter((_, index) => Boolean(settings[index]?.trim())).length +
       reportPhrases.filter((_, index) => Boolean(report[index]?.trim())).length +
-      commonUiPhrases.filter((phrase) => Boolean(common[phrase]?.trim())).length,
-    total,
+      commonUiPhrases.filter((phrase) => Boolean(common[phrase]?.trim())).length +
+      reportUiPhrases.filter((phrase) => Boolean(reportUiText[language]?.[phrase]?.trim())).length,
+    total: total + reportUiPhrases.length,
   };
 }

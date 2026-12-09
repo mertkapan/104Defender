@@ -50,6 +50,17 @@ const signatureStatusLabel = (status: string | undefined, language: Language, fa
   return labels[status] ?? status;
 };
 
+const severityStatusLabel = (severity: string, language: Language) => {
+  const value = severity.toLowerCase();
+  const turkish: Record<string, string> = {
+    critical: "Kritik",
+    high: "Yüksek",
+    medium: "Orta",
+    low: "Düşük",
+  };
+  return localizeText(language, value, turkish[value] ?? severity);
+};
+
 export const AnalysisReport: React.FC<AnalysisReportProps> = ({
   language,
   report,
@@ -530,7 +541,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                                 : "bg-[#F59E0B]/15 text-[#F59E0B]"
                             }`}
                           >
-                            {hit.severity}
+                            {severityStatusLabel(hit.severity, language)}
                           </span>
                           <span className="font-medium text-[#ECECF1]">{hit.title}</span>
                         </div>
@@ -566,7 +577,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           ) : (
             <span className="text-[#9295A3]">
               {report.aiInvestigation?.behaviorNarrative ||
-                "No high-risk behavioral clusters identified."}
+                localizeText(language, "No high-risk behavioral clusters identified.", "Yüksek riskli davranış kümeleri belirlenmedi.")}
             </span>
           )}
         </div>
@@ -591,7 +602,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           {report.capaFinding && report.capaFinding.capabilities.length > 0 && (
             <div className="space-y-1.5">
               <div className="text-[12.5px] font-medium text-[#ECECF1]">
-                CAPA Capabilities ({report.capaFinding.capabilities.length})
+                {localizeText(language, "CAPA Capabilities", "CAPA Yetenekleri")} ({report.capaFinding.capabilities.length})
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {report.capaFinding.capabilities.slice(0, 18).map((c, idx) => (
@@ -629,7 +640,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           ) : (
             <span className="text-[#9295A3]">
               {report.aiInvestigation?.targetedDataNarrative ||
-                "No direct indicators of personal data targeting found."}
+                localizeText(language, "No direct indicators of personal data targeting found.", "Kişisel verileri doğrudan hedef alan gösterge bulunmadı.")}
             </span>
           )}
         </div>
@@ -664,8 +675,8 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       preview: (
         <span className="text-[#9295A3] truncate">
           {report.networkIndicators.length > 0
-            ? `${report.networkIndicators.length} indicator(s) extracted`
-            : "No network indicators extracted"}
+            ? `${report.networkIndicators.length} ${localizeText(language, "indicator(s) extracted", "gösterge çıkarıldı")}`
+            : localizeText(language, "No network indicators extracted", "Ağ göstergesi çıkarılmadı")}
         </span>
       ),
       body: (
@@ -678,10 +689,10 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
               <table className="w-full text-left text-[12px]">
                 <thead className="bg-[#0C0D12] text-[#9295A3]">
                   <tr>
-                    <th className="px-3 py-2">Type</th>
-                    <th className="px-3 py-2">Indicator</th>
-                    <th className="px-3 py-2">Source</th>
-                    <th className="px-3 py-2">Context</th>
+                    <th className="px-3 py-2">{localizeText(language, "Type", "Tür")}</th>
+                    <th className="px-3 py-2">{localizeText(language, "Indicator", "Gösterge")}</th>
+                    <th className="px-3 py-2">{localizeText(language, "Source", "Kaynak")}</th>
+                    <th className="px-3 py-2">{localizeText(language, "Context", "Bağlam")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#252630]">
@@ -714,7 +725,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       title: t.sections.technicalEvidence,
       preview: (
         <span className="text-[#9295A3]">
-          {report.evidence.length} normalized evidence item(s)
+          {report.evidence.length} {localizeText(language, "normalized evidence item(s)", "normalleştirilmiş kanıt öğesi")}
         </span>
       ),
       body: (
@@ -732,12 +743,12 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                   <span className="font-medium text-[#ECECF1]">{ev.title}</span>
                 </div>
                 <span className="text-[11px] text-[#9295A3] font-mono">
-                  {ev.source} • {ev.observationType} • {ev.severity}
+                  {ev.source} • {ev.observationType} • {severityStatusLabel(ev.severity, language)}
                 </span>
               </div>
               <div className="text-[#9295A3]">{ev.description}</div>
               {ev.limitations && (
-                <div className="text-[11.5px] text-[#F59E0B]/85">Note: {ev.limitations}</div>
+                <div className="text-[11.5px] text-[#F59E0B]/85">{localizeText(language, "Note:", "Not:")} {ev.limitations}</div>
               )}
             </div>
           ))}
@@ -759,7 +770,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                 ? `${report.urlDetails.virustotalDetections ?? 0} / ${
                     report.urlDetails.virustotalTotal
                   } URL detections`
-                : "Not queried or not found")}
+                : localizeText(language, "Not queried or not found", "Sorgulanmadı veya bulunamadı"))}
         </span>
       ),
       body: (
@@ -815,7 +826,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             </>
           ) : (
             <div className="text-[#9295A3]">
-              {report.virustotal?.error || "VirusTotal data unavailable for this target."}
+              {report.virustotal?.error || localizeText(language, "VirusTotal data unavailable for this target.", "Bu hedef için VirusTotal verisi bulunmuyor.")}
             </div>
           )}
         </div>
@@ -827,7 +838,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       title: t.sections.developerTraces,
       preview: (
         <span className="text-[#9295A3] truncate">
-          {report.technicalOrigin.programmingLanguage || "Unknown language"} •{" "}
+          {report.technicalOrigin.programmingLanguage || localizeText(language, "Unknown language", "Bilinmeyen dil")} •{" "}
           {report.technicalOrigin.signatureSummary}
         </span>
       ),
@@ -1246,7 +1257,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             <div className="px-5 py-3.5 border-b border-[#252630] flex items-center justify-between">
               <div className="flex items-center gap-2 text-[14px] font-semibold">
                 <Code2 className="w-4 h-4 text-[#A78BFA]" />
-                <span>Raw Technical Report Data</span>
+                <span>{localizeText(language, "Raw Technical Report Data", "Ham Teknik Rapor Verileri")}</span>
               </div>
               <button
                 type="button"
