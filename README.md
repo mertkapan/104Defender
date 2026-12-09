@@ -2,11 +2,23 @@
 
 **Don't just detect. Understand.**
 
+[![Windows CI](https://github.com/mertkapan/104Defender/actions/workflows/windows-ci.yml/badge.svg)](https://github.com/mertkapan/104Defender/actions/workflows/windows-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4)](https://github.com/mertkapan/104Defender)
+
 104Defender is a native Windows 10/11 x64 security analysis desktop application built with **Tauri v2**, **Rust**, **React**, **TypeScript**, and **Tailwind CSS v4**.
 
 Instead of merely displaying raw antivirus detection counts, 104Defender performs **zero-execution static analysis**, integrates **VirusTotal API v3** (including historical cloud sandbox behavior summaries), normalizes findings through a traceable **Evidence Engine**, computes a deterministic verdict & false-positive analysis in Rust, and optionally correlates evidence using **Google Antigravity CLI (`agy`)** or user-configured AI providers.
 
 ---
+
+## Screenshots
+
+| Start an analysis | Review evidence and verdicts |
+| --- | --- |
+| ![104Defender file and URL analysis screen](ui-home.png) | ![Illustrative analysis report with synthetic sample data](ui-report.png) |
+
+The report screenshot uses illustrative sample data; it is not a real scan or a security claim.
 
 ## Core Safety Guarantees
 
