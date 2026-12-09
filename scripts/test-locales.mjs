@@ -64,10 +64,8 @@ for (const locale of languages) {
   assert.ok(verdictDisplay("MALICIOUS", locale).label, `${locale}: malicious verdict label is missing`);
   assert.ok(riskDisplay("high", locale).label, `${locale}: risk label is missing`);
   assert.ok(new Intl.DateTimeFormat(localeTags[locale]).format(new Date(0)));
-  if (locale !== "en" && locale !== "tr") {
-    const coverage = getInlineLocaleCoverage(locale);
-    assert.equal(coverage.translated, coverage.total, `${locale}: settings copy is incomplete`);
-  }
+  const coverage = getInlineLocaleCoverage(locale);
+  assert.equal(coverage.translated, coverage.total, `${locale}: settings/report copy has empty or missing translations`);
 }
 
 assert.equal(getTranslations("unknown").nav.newAnalysis, getTranslations("en").nav.newAnalysis);

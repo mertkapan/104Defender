@@ -143,6 +143,16 @@ const commonUiText: Partial<Record<Language, Record<string, string>>> = {
   ar: { "PDF report exported": "تم تصدير تقرير PDF", "JSON report exported": "تم تصدير تقرير JSON", "Summary copied to clipboard": "تم نسخ الملخص إلى الحافظة", "Static Engine": "محرك التحليل الثابت", events: "أحداث", Confirm: "تأكيد", Cancel: "إلغاء" },
 };
 
+const commonUiPhrases = [
+  "PDF report exported",
+  "JSON report exported",
+  "Summary copied to clipboard",
+  "Static Engine",
+  "events",
+  "Confirm",
+  "Cancel",
+] as const;
+
 export function localizeText(language: Language, english: string, turkish: string): string {
   const settingsIndex = settingsPhraseIndex.get(english);
   if (settingsIndex !== undefined) {
@@ -160,11 +170,18 @@ export function localizeText(language: Language, english: string, turkish: strin
 }
 
 export function getInlineLocaleCoverage(language: Language): { translated: number; total: number } {
+  const total = settingsPhrases.length + reportPhrases.length + commonUiPhrases.length;
+  // English and Turkish are the source strings passed directly by components.
+  if (language === "en" || language === "tr") return { translated: total, total };
+
+  const settings = settingsLocaleText[language] ?? [];
+  const report = reportLocaleText[language] ?? [];
+  const common = commonUiText[language] ?? {};
   return {
     translated:
-      (settingsLocaleText[language]?.length ?? 0) +
-      (reportLocaleText[language]?.length ?? 0) +
-      Object.keys(commonUiText[language] ?? {}).length,
-    total: settingsPhrases.length + reportPhrases.length + 7,
+      settingsPhrases.filter((_, index) => Boolean(settings[index]?.trim())).length +
+      reportPhrases.filter((_, index) => Boolean(report[index]?.trim())).length +
+      commonUiPhrases.filter((phrase) => Boolean(common[phrase]?.trim())).length,
+    total,
   };
 }
