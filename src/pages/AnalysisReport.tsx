@@ -37,7 +37,6 @@ interface AnalysisReportProps {
 
 const signatureStatusLabel = (status: string | undefined, language: Language, fallback: string) => {
   if (!status) return fallback;
-  if (language === "en") return status;
   const labels: Record<string, string> = {
     "Valid Authenticode signature": "Geçerli Authenticode imzası",
     "File is not digitally signed": "Dosya dijital olarak imzalanmamış",
@@ -47,7 +46,7 @@ const signatureStatusLabel = (status: string | undefined, language: Language, fa
     "Signature blocked by cryptographic security settings": "İmza, kriptografik güvenlik ayarları nedeniyle engellendi",
     "Authenticode verification is only available on Windows": "Authenticode doğrulaması yalnızca Windows'ta kullanılabilir",
   };
-  return labels[status] ?? status;
+  return localizeText(language, status, labels[status] ?? status);
 };
 
 const severityStatusLabel = (severity: string, language: Language) => {

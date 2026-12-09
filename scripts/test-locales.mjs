@@ -73,6 +73,11 @@ assert.equal(verdictDisplay("MALICIOUS", "unknown").label, verdictDisplay("MALIC
 assert.equal(localizeText("tr", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Yapay Zekâ Sağlayıcıları");
 assert.equal(localizeText("es", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Proveedores de IA");
 assert.equal(localizeText("es", "No network indicators extracted", "Ağ göstergesi çıkarılmadı"), "No se extrajeron indicadores de red");
+assert.equal(localizeText("es", "Valid Authenticode signature", "Geçerli Authenticode imzası"), "Firma Authenticode válida");
+assert.equal(localizeText("ja", "Signature explicitly distrusted by system policy", "İmza sistem ilkesi tarafından açıkça güvenilmez sayılıyor"), "システムポリシーにより署名は明示的に信頼されていません");
+assert.equal(localizeText("ar", "Authenticode verification is only available on Windows", "Authenticode doğrulaması yalnızca Windows'ta kullanılabilir"), "يتوفر التحقق من Authenticode على Windows فقط");
+assert.equal(localizeText("en", "Valid Authenticode signature", "Geçerli Authenticode imzası"), "Valid Authenticode signature");
+assert.equal(localizeText("tr", "Valid Authenticode signature", "Geçerli Authenticode imzası"), "Geçerli Authenticode imzası");
 assert.equal(localizeText("ja", "PE Structure", "PE Yapısı"), "PE 構造");
 assert.equal(localizeText("ja", "critical", "Kritik"), "重大");
 assert.equal(localizeText("ar", "Supporting False-Positive Context", "Yanlış Alarmı Destekleyen İzler"), "مؤشرات تدعم احتمال الإنذار الكاذب");
