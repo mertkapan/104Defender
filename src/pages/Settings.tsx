@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { api } from "../services/tauri";
 import { getTranslations, languageOptions, type Language } from "../i18n/translations";
+import { localizeText } from "../i18n/inline";
 import type {
   AiProviderKind,
   ApiKeyPresence,
@@ -61,7 +62,6 @@ export const Settings: React.FC<SettingsProps> = ({
   settings,
   onSettingsUpdated,
 }) => {
-  const isTr = language === "tr";
   const t = getTranslations(language).settings;
   const [section, setSection] = useState<SettingsSection>("ai");
   const [draft, setDraft] = useState<AppSettings>(settings);
@@ -134,7 +134,7 @@ export const Settings: React.FC<SettingsProps> = ({
       const def = await api.resetSettings();
       setDraft(def);
       onSettingsUpdated(def);
-      notify(isTr ? "Varsayılan ayarlara dönüldü" : "Reset to defaults");
+      notify(localizeText(language, "Reset to defaults", "Varsayılan ayarlara dönüldü"));
     } catch (e) {
       notify(String(e));
     }
@@ -148,9 +148,7 @@ export const Settings: React.FC<SettingsProps> = ({
       const nextPresence = await api.getApiKeyPresence();
       setPresence(nextPresence);
       notify(
-        isTr
-          ? "Anahtar Windows Kimlik Bilgisi Yöneticisi'ne güvenle kaydedildi"
-          : "Key stored securely in Windows Credential Manager"
+        localizeText(language, "Key stored securely in Windows Credential Manager", "Anahtar Windows Kimlik Bilgisi Yöneticisi'ne güvenle kaydedildi")
       );
     } catch (e) {
       notify(String(e));
@@ -158,12 +156,12 @@ export const Settings: React.FC<SettingsProps> = ({
   };
 
   const handleTestVt = async () => {
-    setVtStatus(isTr ? "Bağlantı test ediliyor..." : "Testing connection...");
+    setVtStatus(localizeText(language, "Testing connection...", "Bağlantı test ediliyor..."));
     try {
       const msg = await api.testVirusTotalConnection(keyInputs.virus_total || undefined);
       setVtStatus(msg);
     } catch (e) {
-      setVtStatus(`${isTr ? "Hata" : "Error"}: ${String(e)}`);
+      setVtStatus(`${localizeText(language, "Error", "Hata")}: ${String(e)}`);
     }
   };
 
@@ -174,7 +172,7 @@ export const Settings: React.FC<SettingsProps> = ({
   ) => {
     setProviderTestMsg((p) => ({
       ...p,
-      [kind]: isTr ? "Test ediliyor ve limitler alınıyor..." : "Testing connection...",
+      [kind]: localizeText(language, "Testing connection...", "Test ediliyor ve limitler alınıyor..."),
     }));
     try {
       if (secretKind && keyInputs[secretKind]?.trim()) {
@@ -237,7 +235,7 @@ export const Settings: React.FC<SettingsProps> = ({
   const subNav: { id: SettingsSection; label: string; icon: React.ReactNode }[] = [
     {
       id: "ai",
-      label: isTr ? "Yapay Zekâ Sağlayıcıları" : "AI Providers",
+      label: localizeText(language, "AI Providers", "Yapay Zekâ Sağlayıcıları"),
       icon: <Sparkles className="w-4 h-4" />,
     },
     {
@@ -247,27 +245,27 @@ export const Settings: React.FC<SettingsProps> = ({
     },
     {
       id: "tools",
-      label: isTr ? "Analiz Araçları" : "Analysis Tools",
+      label: localizeText(language, "Analysis Tools", "Analiz Araçları"),
       icon: <Wrench className="w-4 h-4" />,
     },
     {
       id: "language",
-      label: isTr ? "Dil" : "Language",
+      label: localizeText(language, "Language", "Dil"),
       icon: <Globe className="w-4 h-4" />,
     },
     {
       id: "privacy",
-      label: isTr ? "Gizlilik ve Güvenlik" : "Privacy & Security",
+      label: localizeText(language, "Privacy & Security", "Gizlilik ve Güvenlik"),
       icon: <Lock className="w-4 h-4" />,
     },
     {
       id: "storage",
-      label: isTr ? "Yerel Depolama" : "Storage",
+      label: localizeText(language, "Storage", "Yerel Depolama"),
       icon: <HardDrive className="w-4 h-4" />,
     },
     {
       id: "about",
-      label: isTr ? "Hakkında" : "About",
+      label: localizeText(language, "About", "Hakkında"),
       icon: <Info className="w-4 h-4" />,
     },
   ];
@@ -394,12 +392,10 @@ export const Settings: React.FC<SettingsProps> = ({
             <div className="rounded-xl bg-[#14151C] border border-[#252630] p-5 space-y-4">
               <div>
                 <h2 className="text-[16px] font-semibold">
-                  {isTr ? "Yapay Zekâ Sağlayıcıları" : "AI Providers"}
+                  {localizeText(language, "AI Providers", "Yapay Zekâ Sağlayıcıları")}
                 </h2>
                 <p className="text-[12.5px] text-[#9295A3] mt-0.5">
-                  {isTr
-                    ? "Ana analiz motoru Google Antigravity CLI'dir. Seçiminiz olmadan başka bir bulut sağlayıcıya otomatik geçiş yapılmaz."
-                    : "Primary engine is Google Antigravity CLI. Cloud providers are never switched automatically without your explicit choice."}
+                  {localizeText(language, "Primary engine is Google Antigravity CLI. Cloud providers are never switched automatically without your explicit choice.", "Ana analiz motoru Google Antigravity CLI'dir. Seçiminiz olmadan başka bir bulut sağlayıcıya otomatik geçiş yapılmaz.")}
                 </p>
               </div>
 
@@ -407,12 +403,10 @@ export const Settings: React.FC<SettingsProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-lg bg-[#0C0D12] border border-[#252630]">
                 <div>
                   <div className="text-[13px] font-medium">
-                    {isTr ? "Aktif İnceleme Sağlayıcısı" : "Active Investigation Provider"}
+                    {localizeText(language, "Active Investigation Provider", "Aktif İnceleme Sağlayıcısı")}
                   </div>
                   <div className="text-[11.5px] text-[#9295A3]">
-                    {isTr
-                      ? "Maskelenmiş kanıtları yorumlayacak sağlayıcıyı seçin (veya yalnızca çevrimdışı analiz için kapatın)."
-                      : "Choose which AI provider correlates redacted evidence (or disable AI for offline-only mode)."}
+                    {localizeText(language, "Choose which AI provider correlates redacted evidence (or disable AI for offline-only mode).", "Maskelenmiş kanıtları yorumlayacak sağlayıcıyı seçin (veya yalnızca çevrimdışı analiz için kapatın).")}
                   </div>
                 </div>
                 <select
@@ -423,7 +417,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   className="px-3 py-1.5 rounded-lg bg-[#14151C] border border-[#252630] text-[13px] text-[#ECECF1] focus:outline-none"
                 >
                   <option value="antigravity_cli">
-                    Google Antigravity CLI ({isTr ? "Ana Motor" : "Primary"})
+                    Google Antigravity CLI ({localizeText(language, "Primary", "Ana Motor")})
                   </option>
                   <option value="gemini">Google Gemini API</option>
                   <option value="open_ai">OpenAI API</option>
@@ -431,10 +425,10 @@ export const Settings: React.FC<SettingsProps> = ({
                   <option value="deep_seek">DeepSeek API</option>
                   <option value="open_router">OpenRouter API</option>
                   <option value="custom">
-                    {isTr ? "Özel OpenAI Uyumlu API" : "Custom OpenAI-Compatible API"}
+                    {localizeText(language, "Custom OpenAI-Compatible API", "Özel OpenAI Uyumlu API")}
                   </option>
                   <option value="disabled">
-                    {isTr ? "Kapalı (Yalnızca Çevrimdışı Statik Analiz)" : "Disabled (Offline Static Only)"}
+                    {localizeText(language, "Disabled (Offline Static Only)", "Kapalı (Yalnızca Çevrimdışı Statik Analiz)")}
                   </option>
                 </select>
               </div>
@@ -446,9 +440,9 @@ export const Settings: React.FC<SettingsProps> = ({
                     <Cpu className="w-4 h-4 text-[#A78BFA]" />
                     <span className="font-medium text-[14px]">Google Antigravity CLI (agy)</span>
                     <span className="px-2 py-0.5 rounded bg-[#8046F3]/25 text-[#A78BFA] text-[11px] font-medium">
-                      {isTr ? "Ana Sağlayıcı" : "Primary"}
+                      {localizeText(language, "Primary", "Ana Sağlayıcı")}
                     </span>
-                    <AgyBadge state={agyStatus?.state} isTr={isTr} />
+                    <AgyBadge state={agyStatus?.state} language={language} />
                     {agyStatus?.cliVersion && (
                       <span className="px-2 py-0.5 rounded bg-[#14151C] border border-[#252630] text-[11px] font-mono text-[#9295A3]">
                         {agyStatus.cliVersion}
@@ -464,7 +458,7 @@ export const Settings: React.FC<SettingsProps> = ({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8046F3] hover:bg-[#7038E0] text-white text-[12px] font-medium cursor-pointer"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        {isTr ? "Antigravity CLI Kur" : "Install CLI"}
+                        {localizeText(language, "Install CLI", "Antigravity CLI Kur")}
                       </button>
                     )}
 
@@ -476,12 +470,8 @@ export const Settings: React.FC<SettingsProps> = ({
                     >
                       <LogIn className="w-3.5 h-3.5 text-[#A78BFA]" />
                       {agyStatus?.state === "connected"
-                        ? isTr
-                          ? "Hesabı Değiştir / Yeniden Giriş"
-                          : "Switch Account"
-                        : isTr
-                        ? "Google ile Giriş Yap"
-                        : "Connect Google Account"}
+                        ? localizeText(language, "Switch Account", "Hesabı Değiştir / Yeniden Giriş")
+                        : localizeText(language, "Connect Google Account", "Google ile Giriş Yap")}
                     </button>
 
                     {agyStatus?.state === "connected" && (
@@ -492,7 +482,7 @@ export const Settings: React.FC<SettingsProps> = ({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1C1D26] hover:bg-[#EF4444]/15 border border-[#252630] text-[12px] text-[#9295A3] hover:text-[#EF4444] cursor-pointer disabled:opacity-50"
                       >
                         <LogOut className="w-3.5 h-3.5" />
-                        {isTr ? "Çıkış Yap" : "Log Out"}
+                        {localizeText(language, "Log Out", "Çıkış Yap")}
                       </button>
                     )}
 
@@ -505,7 +495,7 @@ export const Settings: React.FC<SettingsProps> = ({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#8046F3] hover:bg-[#7038E0] text-white text-[12px] font-medium cursor-pointer disabled:opacity-50"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${agyBusy ? "animate-spin" : ""}`} />
-                      {isTr ? "Yenile & Limit Gör" : "Test & Refresh Quota"}
+                      {localizeText(language, "Test & Refresh Quota", "Yenile & Limit Gör")}
                     </button>
                   </div>
                 </div>
@@ -513,7 +503,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 {/* Model selector + custom entry */}
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <span className="text-[12px] text-[#9295A3]">
-                    {isTr ? "Aktif Model:" : "Model:"}
+                    {localizeText(language, "Model:", "Aktif Model:")}
                   </span>
                   <select
                     value={
@@ -544,7 +534,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     onChange={(e) =>
                       setDraft({ ...draft, antigravityModel: e.target.value })
                     }
-                    placeholder={isTr ? "veya özel model adı yazın" : "or custom model slug"}
+                    placeholder={localizeText(language, "or custom model slug", "veya özel model adı yazın")}
                     className="w-56 px-2.5 py-1.5 rounded-lg bg-[#14151C] border border-[#252630] text-[12px] font-mono text-[#ECECF1]"
                   />
                 </div>
@@ -566,9 +556,7 @@ export const Settings: React.FC<SettingsProps> = ({
                     <div className="flex items-center gap-2 text-[12px] font-medium text-[#ECECF1]">
                       <Gauge className="w-3.5 h-3.5 text-[#A78BFA]" />
                       <span>
-                        {isTr
-                          ? "Canlı Antigravity Kullanım ve Kota Durumu"
-                          : "Live Antigravity Usage & Quota Limits"}
+                        {localizeText(language, "Live Antigravity Usage & Quota Limits", "Canlı Antigravity Kullanım ve Kota Durumu")}
                       </span>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -594,7 +582,7 @@ export const Settings: React.FC<SettingsProps> = ({
                                   <span className="text-[#9295A3]">{b.label}</span>
                                   <span className="font-mono text-[#ECECF1]">
                                     {b.remainingPct != null
-                                      ? `%${b.remainingPct} ${isTr ? "kalan" : "left"}`
+                                      ? `%${b.remainingPct} ${localizeText(language, "left", "kalan")}`
                                       : b.rawSummary}
                                   </span>
                                 </div>
@@ -608,7 +596,7 @@ export const Settings: React.FC<SettingsProps> = ({
                                 )}
                                 {b.resetTime && (
                                   <div className="text-[10.5px] text-[#9295A3]/75">
-                                    {isTr ? "Yenilenme:" : "Resets:"}{" "}
+                                    {localizeText(language, "Resets:", "Yenilenme:")}{" "}
                                     {new Date(b.resetTime).toLocaleString()}
                                   </div>
                                 )}
@@ -632,7 +620,7 @@ export const Settings: React.FC<SettingsProps> = ({
                         {cp.hasKey && (
                           <span className="text-[11px] text-[#22C55E] inline-flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />{" "}
-                            {isTr ? "Kayıtlı" : "Saved"}
+                            {localizeText(language, "Saved", "Kayıtlı")}
                           </span>
                         )}
                       </div>
@@ -660,7 +648,7 @@ export const Settings: React.FC<SettingsProps> = ({
                         type="text"
                         value={cp.modelValue}
                         onChange={(e) => cp.onModelChange(e.target.value)}
-                        placeholder={isTr ? "Model kimliği" : "Model ID"}
+                        placeholder={localizeText(language, "Model ID", "Model kimliği")}
                         className="w-40 px-2.5 py-1.5 rounded bg-[#14151C] border border-[#252630] text-[11.5px] font-mono text-[#ECECF1]"
                       />
 
@@ -674,9 +662,7 @@ export const Settings: React.FC<SettingsProps> = ({
                           placeholder={
                             cp.hasKey
                               ? "••••••••••••••••••••"
-                              : isTr
-                              ? "API anahtarı girin"
-                              : "Enter API key"
+                              : localizeText(language, "Enter API key", "API anahtarı girin")
                           }
                           className="w-full bg-transparent text-[12px] focus:outline-none"
                         />
@@ -702,7 +688,7 @@ export const Settings: React.FC<SettingsProps> = ({
                         }
                         className="px-3.5 py-1.5 rounded-lg bg-[#8046F3] hover:bg-[#7038E0] text-white text-[12px] font-medium cursor-pointer"
                       >
-                        {isTr ? "Bağla & Test Et" : "Connect"}
+                        {localizeText(language, "Connect", "Bağla & Test Et")}
                       </button>
                     </div>
                     {providerTestMsg[cp.kind] && (
@@ -717,7 +703,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 <div className="p-3.5 space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <span className="text-[13px] font-medium min-w-[160px]">
-                      {isTr ? "Özel OpenAI Uyumlu API" : "Custom OpenAI-Compatible API"}
+                      {localizeText(language, "Custom OpenAI-Compatible API", "Özel OpenAI Uyumlu API")}
                     </span>
                     <input
                       type="text"
@@ -734,7 +720,7 @@ export const Settings: React.FC<SettingsProps> = ({
                       onChange={(e) =>
                         setDraft({ ...draft, customApiModel: e.target.value })
                       }
-                      placeholder={isTr ? "Model adı" : "Model ID"}
+                      placeholder={localizeText(language, "Model ID", "Model adı")}
                       className="px-2.5 py-1.5 rounded bg-[#14151C] border border-[#252630] text-[12px] w-36"
                     />
                     <input
@@ -753,7 +739,7 @@ export const Settings: React.FC<SettingsProps> = ({
                       }
                       className="px-3.5 py-1.5 rounded-lg bg-[#8046F3] hover:bg-[#7038E0] text-white text-[12px] font-medium cursor-pointer"
                     >
-                      {isTr ? "Bağla" : "Connect"}
+                      {localizeText(language, "Connect", "Bağla")}
                     </button>
                   </div>
                   {providerTestMsg.custom && (
@@ -769,9 +755,7 @@ export const Settings: React.FC<SettingsProps> = ({
               <div>
                 <h2 className="text-[16px] font-semibold">VirusTotal API v3</h2>
                 <p className="text-[12.5px] text-[#9295A3] mt-0.5">
-                  {isTr
-                    ? "Yalnızca pasif SHA-256 hash sorgusu ve geçmiş sandbox davranış özetleri için kullanılır. Dosyalar asla otomatik yüklenmez."
-                    : "Used strictly for passive SHA-256 hash lookups and historical sandbox behavior summaries. Files are never auto-uploaded."}
+                  {localizeText(language, "Used strictly for passive SHA-256 hash lookups and historical sandbox behavior summaries. Files are never auto-uploaded.", "Yalnızca pasif SHA-256 hash sorgusu ve geçmiş sandbox davranış özetleri için kullanılır. Dosyalar asla otomatik yüklenmez.")}
                 </p>
               </div>
 
@@ -785,12 +769,8 @@ export const Settings: React.FC<SettingsProps> = ({
                     }
                     placeholder={
                       presence.virustotal
-                        ? isTr
-                          ? "Windows Kimlik Bilgisi Yöneticisi'nde saklanıyor (değiştirmek için yazın)"
-                          : "Stored in Windows Credential Manager (enter to replace)"
-                        : isTr
-                        ? "VirusTotal API v3 anahtarını girin"
-                        : "Enter VirusTotal API v3 key"
+                        ? localizeText(language, "Stored in Windows Credential Manager (enter to replace)", "Windows Kimlik Bilgisi Yöneticisi'nde saklanıyor (değiştirmek için yazın)")
+                        : localizeText(language, "Enter VirusTotal API v3 key", "VirusTotal API v3 anahtarını girin")
                     }
                     className="w-full bg-transparent text-[13px] focus:outline-none"
                   />
@@ -807,28 +787,24 @@ export const Settings: React.FC<SettingsProps> = ({
                   onClick={() => void handleSaveKey("virus_total")}
                   className="px-4 py-2 rounded-lg bg-[#1C1D26] hover:bg-[#252630] border border-[#252630] text-[13px] cursor-pointer"
                 >
-                  {isTr ? "Anahtarı Kaydet" : "Save Key"}
+                  {localizeText(language, "Save Key", "Anahtarı Kaydet")}
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleTestVt()}
                   className="px-4 py-2 rounded-lg bg-[#8046F3] hover:bg-[#7038E0] text-white text-[13px] font-medium cursor-pointer"
                 >
-                  {isTr ? "Bağlantıyı Test Et" : "Test Connection"}
+                  {localizeText(language, "Test Connection", "Bağlantıyı Test Et")}
                 </button>
               </div>
 
               <div className="flex items-center justify-between text-[12.5px] text-[#9295A3]">
                 <span>
-                  {isTr ? "Durum:" : "Status:"}{" "}
+                  {localizeText(language, "Status:", "Durum:")}{" "}
                   <strong className={presence.virustotal ? "text-[#22C55E]" : "text-[#F59E0B]"}>
                     {presence.virustotal
-                      ? isTr
-                        ? "Yapılandırıldı"
-                        : "Configured"
-                      : isTr
-                      ? "Ayarlanmadı"
-                      : "Not configured"}
+                      ? localizeText(language, "Configured", "Yapılandırıldı")
+                      : localizeText(language, "Not configured", "Ayarlanmadı")}
                   </strong>
                 </span>
                 {vtStatus && <span className="text-[#ECECF1]">{vtStatus}</span>}
@@ -836,9 +812,7 @@ export const Settings: React.FC<SettingsProps> = ({
 
               <div className="flex items-center justify-between pt-2 border-t border-[#252630]">
                 <span className="text-[13px]">
-                  {isTr
-                    ? "VirusTotal yanıtlarını yerel olarak önbellekte tut (saat)"
-                    : "Cache VirusTotal responses locally (hours)"}
+                  {localizeText(language, "Cache VirusTotal responses locally (hours)", "VirusTotal yanıtlarını yerel olarak önbellekte tut (saat)")}
                 </span>
                 <input
                   type="number"
@@ -862,12 +836,10 @@ export const Settings: React.FC<SettingsProps> = ({
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <h2 className="text-[16px] font-semibold">
-                    {isTr ? "Statik Analiz Araçları" : "Static Analysis Tools"}
+                    {localizeText(language, "Static Analysis Tools", "Statik Analiz Araçları")}
                   </h2>
                   <p className="text-[12.5px] text-[#9295A3] mt-0.5">
-                    {isTr
-                      ? "Harici araçlar incelenen dosyaları çalıştırmadan yalıtılmış Windows Job Object süreçlerinde çalıştırılır."
-                      : "External tools run in isolated Windows Job Object processes with zero execution of target samples."}
+                    {localizeText(language, "External tools run in isolated Windows Job Object processes with zero execution of target samples.", "Harici araçlar incelenen dosyaları çalıştırmadan yalıtılmış Windows Job Object süreçlerinde çalıştırılır.")}
                   </p>
                 </div>
                 <button
@@ -876,7 +848,7 @@ export const Settings: React.FC<SettingsProps> = ({
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1C1D26] hover:bg-[#252630] border border-[#252630] text-[12px] cursor-pointer shrink-0"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  {isTr ? "Araçları Yenile" : "Refresh"}
+                  {localizeText(language, "Refresh", "Araçları Yenile")}
                 </button>
               </div>
 
@@ -897,16 +869,12 @@ export const Settings: React.FC<SettingsProps> = ({
                           }`}
                         >
                           {tool.available
-                            ? isTr
-                              ? "Kurulu"
-                              : "Available"
-                            : isTr
-                            ? "Kurulu Değil"
-                            : "Not Installed"}
+                            ? localizeText(language, "Available", "Kurulu")
+                            : localizeText(language, "Not Installed", "Kurulu Değil")}
                         </span>
                       </div>
                       <div className="text-[11.5px] text-[#9295A3] font-mono truncate mt-0.5">
-                        {tool.path ?? `${isTr ? "Lisans" : "License"}: ${tool.license}`}
+                        {tool.path ?? `${localizeText(language, "License", "Lisans")}: ${tool.license}`}
                       </div>
                     </div>
                     <span className="text-[11.5px] text-[#9295A3] shrink-0">{tool.license}</span>
@@ -919,13 +887,11 @@ export const Settings: React.FC<SettingsProps> = ({
           {section === "language" && (
             <div className="rounded-xl bg-[#14151C] border border-[#252630] p-5 space-y-4">
               <h2 className="text-[16px] font-semibold">
-                {isTr ? "Dil Tercihi" : "Language"}
+                {localizeText(language, "Language", "Dil Tercihi")}
               </h2>
               <div className="flex items-center justify-between">
                 <span className="text-[13px] text-[#9295A3]">
-                  {isTr
-                    ? "Uygulama arayüzü ve yapay zekâ rapor dili"
-                    : "Application & AI report language"}
+                  {localizeText(language, "Application & AI report language", "Uygulama arayüzü ve yapay zekâ rapor dili")}
                 </span>
                 <select
                   value={draft.language}
@@ -951,21 +917,17 @@ export const Settings: React.FC<SettingsProps> = ({
             <div className="rounded-xl bg-[#14151C] border border-[#252630] p-5 space-y-4">
               <div>
                 <h2 className="text-[16px] font-semibold">
-                  {isTr ? "Gizlilik ve Güvenlik Kontrolleri" : "Privacy & Security Controls"}
+                  {localizeText(language, "Privacy & Security Controls", "Gizlilik ve Güvenlik Kontrolleri")}
                 </h2>
                 <p className="text-[12.5px] text-[#9295A3] mt-0.5">
-                  {isTr
-                    ? "Yapay zekâya yalnızca aşağıda seçtiğiniz gizli bilgileri maskelenmiş özet veriler gönderilir. Ham ikili dosyalar asla gönderilmez."
-                    : "Using cloud AI or Antigravity sends redacted metadata categories selected below to that service. Full raw binaries are never sent."}
+                  {localizeText(language, "Using cloud AI or Antigravity sends redacted metadata categories selected below to that service. Full raw binaries are never sent.", "Yapay zekâya yalnızca aşağıda seçtiğiniz gizli bilgileri maskelenmiş özet veriler gönderilir. Ham ikili dosyalar asla gönderilmez.")}
                 </p>
               </div>
 
               <div className="space-y-3">
                 <ToggleRow
                   label={
-                    isTr
-                      ? "Maskelenmiş dosya kimliğini gönder (ad, SHA-256, entropi, tür)"
-                      : "Send redacted file identity (name, SHA-256, entropy, type)"
+                    localizeText(language, "Send redacted file identity (name, SHA-256, entropy, type)", "Maskelenmiş dosya kimliğini gönder (ad, SHA-256, entropi, tür)")
                   }
                   checked={draft.dataSharing.sendFileIdentity}
                   onChange={(v) =>
@@ -977,9 +939,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 />
                 <ToggleRow
                   label={
-                    isTr
-                      ? "Statik analiz ve satır bazlı kod bulgularını gönder (PE, DIE, CAPA, YARA)"
-                      : "Send static analysis findings (PE headers, DIE, CAPA, YARA)"
+                    localizeText(language, "Send static analysis findings (PE headers, DIE, CAPA, YARA)", "Statik analiz ve satır bazlı kod bulgularını gönder (PE, DIE, CAPA, YARA)")
                   }
                   checked={draft.dataSharing.sendStaticFindings}
                   onChange={(v) =>
@@ -991,9 +951,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 />
                 <ToggleRow
                   label={
-                    isTr
-                      ? "VirusTotal özetini ve sandbox göstergelerini gönder"
-                      : "Send VirusTotal summary & sandbox indicators"
+                    localizeText(language, "Send VirusTotal summary & sandbox indicators", "VirusTotal özetini ve sandbox göstergelerini gönder")
                   }
                   checked={draft.dataSharing.sendVirustotalSummary}
                   onChange={(v) =>
@@ -1005,9 +963,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 />
                 <ToggleRow
                   label={
-                    isTr
-                      ? "Token/anahtarları temizlenmiş önemli metinleri gönder"
-                      : "Send secret-redacted notable strings"
+                    localizeText(language, "Send secret-redacted notable strings", "Token/anahtarları temizlenmiş önemli metinleri gönder")
                   }
                   checked={draft.dataSharing.sendRedactedStrings}
                   onChange={(v) =>
@@ -1019,9 +975,7 @@ export const Settings: React.FC<SettingsProps> = ({
                 />
                 <ToggleRow
                   label={
-                    isTr
-                      ? "Varsayılan olarak derin statik analiz çalıştır (DIE, FLOSS, CAPA)"
-                      : "Deep static analysis by default (DIE, FLOSS, CAPA)"
+                    localizeText(language, "Deep static analysis by default (DIE, FLOSS, CAPA)", "Varsayılan olarak derin statik analiz çalıştır (DIE, FLOSS, CAPA)")
                   }
                   checked={draft.deepAnalysisDefault}
                   onChange={(v) => setDraft({ ...draft, deepAnalysisDefault: v })}
@@ -1033,20 +987,18 @@ export const Settings: React.FC<SettingsProps> = ({
           {section === "storage" && (
             <div className="rounded-xl bg-[#14151C] border border-[#252630] p-5 space-y-4">
               <h2 className="text-[16px] font-semibold">
-                {isTr ? "Yerel SQLite Depolama" : "Local SQLite Storage"}
+                {localizeText(language, "Local SQLite Storage", "Yerel SQLite Depolama")}
               </h2>
               <ToggleRow
                 label={
-                  isTr
-                    ? "Analiz geçmişini yerelde sakla (yalnızca raporlar tutulur, şüpheli dosyalar kopyalanmaz)"
-                    : "Keep analysis history locally (metadata & reports only; binaries are never stored)"
+                  localizeText(language, "Keep analysis history locally (metadata & reports only; binaries are never stored)", "Analiz geçmişini yerelde sakla (yalnızca raporlar tutulur, şüpheli dosyalar kopyalanmaz)")
                 }
                 checked={draft.keepHistoryLocally}
                 onChange={(v) => setDraft({ ...draft, keepHistoryLocally: v })}
               />
               <div className="flex items-center justify-between">
                 <span className="text-[13px] text-[#9295A3]">
-                  {isTr ? "Saklama süresi (gün)" : "Retention period (days)"}
+                  {localizeText(language, "Retention period (days)", "Saklama süresi (gün)")}
                 </span>
                 <select
                   value={draft.historyRetentionDays}
@@ -1055,10 +1007,10 @@ export const Settings: React.FC<SettingsProps> = ({
                   }
                   className="px-3 py-1.5 rounded-lg bg-[#0C0D12] border border-[#252630] text-[13px]"
                 >
-                  <option value={7}>{isTr ? "7 gün" : "7 days"}</option>
-                  <option value={30}>{isTr ? "30 gün" : "30 days"}</option>
-                  <option value={90}>{isTr ? "90 gün" : "90 days"}</option>
-                  <option value={0}>{isTr ? "Süresiz sakla" : "Keep indefinitely"}</option>
+                  <option value={7}>{localizeText(language, "7 days", "7 gün")}</option>
+                  <option value={30}>{localizeText(language, "30 days", "30 gün")}</option>
+                  <option value={90}>{localizeText(language, "90 days", "90 gün")}</option>
+                  <option value={0}>{localizeText(language, "Keep indefinitely", "Süresiz sakla")}</option>
                 </select>
               </div>
             </div>
@@ -1069,9 +1021,7 @@ export const Settings: React.FC<SettingsProps> = ({
               <div className="text-[16px] font-semibold text-[#ECECF1]">104Defender v0.1.0</div>
               <div className="text-[#A78BFA] font-medium">Don't just detect. Understand.</div>
               <p className="text-[#9295A3] leading-relaxed">
-                {isTr
-                  ? "104Defender; şüpheli dosyaları, betikleri ve klasörleri bilgisayarınızda çalıştırmadan ve Windows güvenlik ayarlarını değiştirmeden statik olarak analiz eder, dijital imza ve YARA-X kurallarını doğrular, pasif tehdit istihbaratıyla ilişkilendirir ve herkesin anlayacağı netlikte açıklar."
-                  : "104Defender performs non-executing static binary and code inspection, Authenticode trust checks, YARA-X rule matching, passive threat intelligence correlation, and AI-assisted explanation without running suspect samples or modifying system security settings."}
+                {localizeText(language, "104Defender performs non-executing static binary and code inspection, Authenticode trust checks, YARA-X rule matching, passive threat intelligence correlation, and AI-assisted explanation without running suspect samples or modifying system security settings.", "104Defender; şüpheli dosyaları, betikleri ve klasörleri bilgisayarınızda çalıştırmadan ve Windows güvenlik ayarlarını değiştirmeden statik olarak analiz eder, dijital imza ve YARA-X kurallarını doğrular, pasif tehdit istihbaratıyla ilişkilendirir ve herkesin anlayacağı netlikte açıklar.")}
               </p>
             </div>
           )}
@@ -1099,40 +1049,40 @@ export const Settings: React.FC<SettingsProps> = ({
   );
 };
 
-const AgyBadge: React.FC<{ state?: ProviderStatusReport["state"]; isTr: boolean }> = ({
+const AgyBadge: React.FC<{ state?: ProviderStatusReport["state"]; language: Language }> = ({
   state,
-  isTr,
+  language,
 }) => {
   switch (state) {
     case "connected":
       return (
         <span className="px-2 py-0.5 rounded-full bg-[#22C55E]/15 text-[#22C55E] text-[11px]">
-          ● {isTr ? "Bağlı" : "Connected"}
+          ● {localizeText(language, "Connected", "Bağlı")}
         </span>
       );
     case "auth_required":
     case "auth_expired":
       return (
         <span className="px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] text-[11px]">
-          ● {isTr ? "Giriş Gerekli" : "Auth Required"}
+          ● {localizeText(language, "Auth Required", "Giriş Gerekli")}
         </span>
       );
     case "rate_limited":
       return (
         <span className="px-2 py-0.5 rounded-full bg-[#F59E0B]/15 text-[#F59E0B] text-[11px]">
-          ● {isTr ? "Limit Dolu" : "Rate Limited"}
+          ● {localizeText(language, "Rate Limited", "Limit Dolu")}
         </span>
       );
     case "cli_not_installed":
       return (
         <span className="px-2 py-0.5 rounded-full bg-[#252630] text-[#9295A3] text-[11px]">
-          ● {isTr ? "Kurulu Değil" : "CLI Not Installed"}
+          ● {localizeText(language, "CLI Not Installed", "Kurulu Değil")}
         </span>
       );
     default:
       return (
         <span className="px-2 py-0.5 rounded-full bg-[#252630] text-[#9295A3] text-[11px]">
-          ● {isTr ? "Kontrol Ediliyor" : "Checking"}
+          ● {localizeText(language, "Checking", "Kontrol Ediliyor")}
         </span>
       );
   }

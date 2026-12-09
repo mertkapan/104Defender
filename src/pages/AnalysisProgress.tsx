@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { getTranslations, type Language } from "../i18n/translations";
+import { localizeText } from "../i18n/inline";
 import type {
   AnalysisLogEvent,
   AnalysisProgressEvent,
@@ -217,7 +218,7 @@ export const AnalysisProgress: React.FC<AnalysisProgressProps> = ({
               <span className="text-[#252630]">|</span>
               <span className="text-[#9295A3] text-[12px]">
                 {logs.length > 0
-                  ? `${logs.length} ${language === "tr" ? "kayıt" : "events"}`
+                  ? `${logs.length} ${localizeText(language, "events", "kayıt")}`
                   : t.technicalHidden}
               </span>
             </div>

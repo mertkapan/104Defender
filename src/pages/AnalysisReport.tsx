@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { api } from "../services/tauri";
 import { getTranslations, localeTags, type Language } from "../i18n/translations";
+import { localizeText } from "../i18n/inline";
 import type { AnalysisReport as ReportModel } from "../types/defender";
 import { formatBytes, riskDisplay, verdictDisplay } from "../utils/format";
 
@@ -55,7 +56,6 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
   onNewAnalysis,
 }) => {
   const t = getTranslations(language).report;
-  const isTr = language === "tr";
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     executive: true,
     fileInfo: Boolean(report.archiveInspection),
@@ -88,13 +88,13 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
   const targetType =
     report.fileIdentity?.detectedType ??
     (report.targetKind === "folder"
-      ? isTr
-        ? `Klasör / Proje (${report.folderDetails?.filesScanned ?? 0} dosya)`
-        : `Folder (${report.folderDetails?.filesScanned ?? 0} files)`
+      ? localizeText(
+          language,
+          `Folder (${report.folderDetails?.filesScanned ?? 0} files)`,
+          `Klasör / Proje (${report.folderDetails?.filesScanned ?? 0} dosya)`,
+        )
       : report.targetKind === "url"
-      ? isTr
-        ? "URL (Pasif İtibar Kontrolü)"
-        : "URL (Passive Inspection)"
+      ? localizeText(language, "URL (Passive Inspection)", "URL (Pasif İtibar Kontrolü)")
       : t.artifact);
 
   const vtDetText = (() => {
@@ -117,7 +117,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       const outPath = await api.pickSavePath(`${safeBase}_104Defender.pdf`, "pdf");
       if (!outPath) return;
       await api.exportReportPdf(report.analysisId, outPath);
-      notify(language === "tr" ? "PDF raporu kaydedildi" : "PDF report exported");
+      notify(localizeText(language, "PDF report exported", "PDF raporu kaydedildi"));
     } catch (e) {
       notify(String(e));
     }
@@ -129,7 +129,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       const outPath = await api.pickSavePath(`${safeBase}_104Defender.json`, "json");
       if (!outPath) return;
       await api.exportReportJson(report.analysisId, outPath);
-      notify(language === "tr" ? "JSON raporu kaydedildi" : "JSON report exported");
+      notify(localizeText(language, "JSON report exported", "JSON raporu kaydedildi"));
     } catch (e) {
       notify(String(e));
     }
@@ -147,7 +147,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       .filter(Boolean)
       .join("\n");
     await navigator.clipboard.writeText(summaryText);
-    notify(language === "tr" ? "Özet panoya kopyalandı" : "Summary copied to clipboard");
+    notify(localizeText(language, "Summary copied to clipboard", "Özet panoya kopyalandı"));
   };
 
   const sections: {
@@ -227,18 +227,18 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           {report.peMetadata && (
             <div className="space-y-2">
               <div className="text-[12.5px] font-medium text-[#ECECF1]">
-                {isTr ? "PE Yapısı" : "PE Structure"} ({report.peMetadata.machine} •{" "}
+                {localizeText(language, "PE Structure", "PE Yapısı")} ({report.peMetadata.machine} •{" "}
                 {report.peMetadata.subsystem})
               </div>
               <div className="overflow-x-auto rounded-lg border border-[#252630]">
                 <table className="w-full text-left text-[12px]">
                   <thead className="bg-[#0C0D12] text-[#9295A3]">
                     <tr>
-                      <th className="px-3 py-2">{isTr ? "Bölüm" : "Section"}</th>
-                      <th className="px-3 py-2">{isTr ? "Sanal Adres" : "Virtual Addr"}</th>
-                      <th className="px-3 py-2">{isTr ? "Ham Boyut" : "Raw Size"}</th>
-                      <th className="px-3 py-2">{isTr ? "Entropi" : "Entropy"}</th>
-                      <th className="px-3 py-2">{isTr ? "Bayraklar" : "Flags"}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Section", "Bölüm")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Virtual Addr", "Sanal Adres")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Raw Size", "Ham Boyut")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Entropy", "Entropi")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Flags", "Bayraklar")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252630]">
@@ -266,10 +266,10 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="font-medium text-[#ECECF1]">
                   {report.archiveInspection.format}{" "}
-                  {isTr ? "Arşiv İncelemesi" : "Inspection"} ({report.archiveInspection.entryCount}{" "}
-                  {isTr ? "öğe" : "entries"},{" "}
+                  {localizeText(language, "Inspection", "Arşiv İncelemesi")} ({report.archiveInspection.entryCount}{" "}
+                  {localizeText(language, "entries", "öğe")},{" "}
                   {formatBytes(report.archiveInspection.totalUncompressedBytes)}{" "}
-                  {isTr ? "açılmış" : "uncompressed"})
+                  {localizeText(language, "uncompressed", "açılmış")})
                 </div>
                 <span
                   className={`px-2.5 py-0.5 rounded text-[11px] font-medium ${
@@ -282,26 +282,22 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                   }`}
                 >
                   {report.archiveInspection.decryptionStatus === "decrypted"
-                    ? isTr
-                      ? `Şifresi Çözüldü (${report.archiveInspection.decryptedEntriesCount} dosya bellek içinde tarandı)`
-                      : `Decrypted (${report.archiveInspection.decryptedEntriesCount} files scanned)`
+                    ? localizeText(
+                        language,
+                        `Decrypted (${report.archiveInspection.decryptedEntriesCount} files scanned)`,
+                        `Şifresi Çözüldü (${report.archiveInspection.decryptedEntriesCount} dosya bellek içinde tarandı)`,
+                      )
                     : report.archiveInspection.decryptionStatus === "wrong_password"
-                    ? isTr
-                      ? "Hatalı Parola — Şifre Açılamadı"
-                      : "Wrong Password"
+                    ? localizeText(language, "Wrong Password", "Hatalı Parola — Şifre Açılamadı")
                     : report.archiveInspection.decryptionStatus === "password_required"
-                    ? isTr
-                      ? "Parola Gerekli — Kilitli Arşiv"
-                      : "Password Required"
-                    : isTr
-                    ? "Şifresiz Arşiv"
-                    : "Unencrypted"}
+                    ? localizeText(language, "Password Required", "Parola Gerekli — Kilitli Arşiv")
+                    : localizeText(language, "Unencrypted", "Şifresiz Arşiv")}
                 </span>
               </div>
 
               {report.archiveInspection.suspiciousEntries.length > 0 && (
                 <div className="text-[#F59E0B] text-[12px]">
-                  {isTr ? "Çalıştırılabilir / işaretli öğeler: " : "Executable/flagged entries: "}
+                  {localizeText(language, "Executable/flagged entries: ", "Çalıştırılabilir / işaretli öğeler: ")}
                   {report.archiveInspection.suspiciousEntries.slice(0, 10).join(", ")}
                 </div>
               )}
@@ -312,8 +308,8 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                     <table className="w-full text-left text-[11.5px]">
                       <thead className="bg-[#14151C] text-[#9295A3]">
                         <tr>
-                          <th className="px-2.5 py-1.5">{isTr ? "Arşiv İçi Dosya" : "Entry"}</th>
-                          <th className="px-2.5 py-1.5">{isTr ? "Tür" : "Type"}</th>
+                          <th className="px-2.5 py-1.5">{localizeText(language, "Entry", "Arşiv İçi Dosya")}</th>
+                          <th className="px-2.5 py-1.5">{localizeText(language, "Type", "Tür")}</th>
                           <th className="px-2.5 py-1.5">YARA / Kod / VT</th>
                         </tr>
                       </thead>
@@ -326,9 +322,9 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                             <td className="px-2.5 py-1.5 text-[#9295A3]">{inf.detectedType}</td>
                             <td className="px-2.5 py-1.5 text-[#ECECF1]/90">
                               {inf.yaraHits.length} YARA • {inf.codeFindings.length}{" "}
-                              {isTr ? "kod" : "code"}
+                              {localizeText(language, "code", "kod")}
                               {inf.decodedLayers.length > 0
-                                ? ` • ${inf.decodedLayers.length} ${isTr ? "çözülen katman" : "decoded"}`
+                                ? ` • ${inf.decodedLayers.length} ${localizeText(language, "decoded", "çözülen katman")}`
                                 : ""}
                               {inf.vtDetections != null && inf.vtTotal != null
                                 ? ` • VT ${inf.vtDetections}/${inf.vtTotal}`
@@ -346,22 +342,22 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
       ) : report.folderDetails ? (
         <div className="grid grid-cols-4 gap-3 text-[12.5px]">
           <StatBox
-            label={isTr ? "Taranan Dosya" : "Files Scanned"}
+            label={localizeText(language, "Files Scanned", "Taranan Dosya")}
             value={report.folderDetails.filesScanned}
             color="text-[#ECECF1]"
           />
           <StatBox
-            label={isTr ? "Program / DLL" : "Executables"}
+            label={localizeText(language, "Executables", "Program / DLL")}
             value={report.folderDetails.executablesAnalyzed}
             color="text-[#A78BFA]"
           />
           <StatBox
-            label={isTr ? "Kod / Betik" : "Code / Scripts"}
+            label={localizeText(language, "Code / Scripts", "Kod / Betik")}
             value={report.folderDetails.codeFilesAnalyzed}
             color="text-[#ECECF1]"
           />
           <StatBox
-            label={isTr ? "Taranan Satır" : "Lines Inspected"}
+            label={localizeText(language, "Lines Inspected", "Taranan Satır")}
             value={report.folderDetails.totalLinesScanned}
             color="text-[#22C55E]"
           />
@@ -371,34 +367,32 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           <div>{report.urlDetails?.sanitizedUrl}</div>
           {report.urlDetails?.hadSensitiveQueryOrAuth && (
             <div className="rounded-lg border border-[#252630] bg-[#0C0D12] p-3">
-              {isTr
-                ? "Gizlilik için kimlik bilgileri, sorgu parametreleri ve URL parçası geçmişten ve itibar sorgularından çıkarıldı."
-                : "Credentials, query parameters, and fragments were removed from history and reputation lookups for privacy."}
+              {localizeText(language, "Credentials, query parameters, and fragments were removed from history and reputation lookups for privacy.", "Gizlilik için kimlik bilgileri, sorgu parametreleri ve URL parçası geçmişten ve itibar sorgularından çıkarıldı.")}
             </div>
           )}
           {report.urlDetails?.urlscanVerdict && (
             <div className="rounded-lg border border-[#252630] bg-[#0C0D12] p-3 space-y-2">
               <div className="font-medium text-[#ECECF1]">
-                {isTr ? "URLScan geçmiş gözlemleri" : "URLScan historical observations"}
+                {localizeText(language, "URLScan historical observations", "URLScan geçmiş gözlemleri")}
                 <span className="ml-2 text-[11px] font-normal text-[#9295A3]">
-                  {isTr ? "Canlı tarama değildir" : "Not a live scan"}
+                  {localizeText(language, "Not a live scan", "Canlı tarama değildir")}
                 </span>
               </div>
               <div>{report.urlDetails.urlscanVerdict}</div>
               {report.urlDetails.urlscanIps.length > 0 && (
-                <div className="break-all">{isTr ? "Geçmiş IP gözlemleri:" : "Historical IP observations:"} {report.urlDetails.urlscanIps.join(", ")}</div>
+                <div className="break-all">{localizeText(language, "Historical IP observations:", "Geçmiş IP gözlemleri:")} {report.urlDetails.urlscanIps.join(", ")}</div>
               )}
               {report.urlDetails.urlscanObservations?.map((scan, index) => (
                 <div key={`${scan.scannedAt ?? "scan"}-${index}`} className="rounded border border-[#252630] p-2 space-y-1">
                   <div className="flex flex-wrap gap-x-3 gap-y-1 text-[#ECECF1]">
-                    <span>{scan.title || (isTr ? "Başlık yok" : "No title")}</span>
+                    <span>{scan.title || (localizeText(language, "No title", "Başlık yok"))}</span>
                     <span className={scan.malicious ? "text-[#EF4444]" : "text-[#22C55E]"}>
-                      {scan.malicious ? (isTr ? "Kötücül işaretli" : "Flagged malicious") : (isTr ? "Kötücül işaret yok" : "No malicious flag")}
+                      {scan.malicious ? (localizeText(language, "Flagged malicious", "Kötücül işaretli")) : (localizeText(language, "No malicious flag", "Kötücül işaret yok"))}
                     </span>
                   </div>
                   {scan.finalUrl && <div className="break-all font-mono text-[11px]">{scan.finalUrl}</div>}
                   <div className="text-[11px]">
-                    {[scan.scannedAt, scan.status != null ? `HTTP ${scan.status}` : null, scan.server, scan.requestCount != null ? `${scan.requestCount} requests` : null, scan.redirected ? (isTr ? "yönlendirme görüldü" : "redirect observed") : null].filter(Boolean).join(" • ")}
+                    {[scan.scannedAt, scan.status != null ? `HTTP ${scan.status}` : null, scan.server, scan.requestCount != null ? `${scan.requestCount} requests` : null, scan.redirected ? (localizeText(language, "redirect observed", "yönlendirme görüldü")) : null].filter(Boolean).join(" • ")}
                   </div>
                 </div>
               ))}
@@ -415,9 +409,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             title: t.sections.folderContents,
             preview: (
               <span className="text-[#9295A3] truncate">
-                {isTr
-                  ? `${report.folderDetails.filesScanned} / ${report.folderDetails.totalFilesFound} dosya incelendi`
-                  : `${report.folderDetails.filesScanned} / ${report.folderDetails.totalFilesFound} file(s) inspected`}
+                {localizeText(
+                  language,
+                  `${report.folderDetails.filesScanned} / ${report.folderDetails.totalFilesFound} file(s) inspected`,
+                  `${report.folderDetails.filesScanned} / ${report.folderDetails.totalFilesFound} dosya incelendi`,
+                )}
               </span>
             ),
             body: (
@@ -425,11 +421,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                 <table className="w-full text-left text-[12px]">
                   <thead className="bg-[#0C0D12] text-[#9295A3] sticky top-0">
                     <tr>
-                      <th className="px-3 py-2">{isTr ? "Dosya Yolu" : "Relative Path"}</th>
-                      <th className="px-3 py-2">{isTr ? "Tür" : "Type"}</th>
-                      <th className="px-3 py-2">{isTr ? "Boyut" : "Size"}</th>
-                      <th className="px-3 py-2">{isTr ? "İmza / VT" : "Signature / VT"}</th>
-                      <th className="px-3 py-2">{isTr ? "Not" : "Findings"}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Relative Path", "Dosya Yolu")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Type", "Tür")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Size", "Boyut")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Signature / VT", "İmza / VT")}</th>
+                      <th className="px-3 py-2">{localizeText(language, "Findings", "Not")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#252630]">
@@ -444,15 +440,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                         </td>
                         <td className="px-3 py-1.5 text-[#9295A3]">
                           {entry.vtDetections != null && entry.vtTotal != null
-                            ? `VT ${entry.vtMaliciousCount ?? 0} ${isTr ? "zararlı" : "malicious"} · ${Math.max(0, entry.vtDetections - (entry.vtMaliciousCount ?? 0))} ${isTr ? "şüpheli" : "suspicious"} / ${entry.vtTotal}`
+                            ? `VT ${entry.vtMaliciousCount ?? 0} ${localizeText(language, "malicious", "zararlı")} · ${Math.max(0, entry.vtDetections - (entry.vtMaliciousCount ?? 0))} ${localizeText(language, "suspicious", "şüpheli")} / ${entry.vtTotal}`
                             : entry.isSigned != null
                             ? entry.signatureValid
-                              ? isTr
-                                ? "İmzalı (Geçerli)"
-                                : "Signed"
-                              : isTr
-                              ? "İmzasız"
-                              : "Unsigned"
+                              ? localizeText(language, "Signed", "İmzalı (Geçerli)")
+                              : localizeText(language, "Unsigned", "İmzasız")
                             : "—"}
                         </td>
                         <td className="px-3 py-1.5 text-[#ECECF1]/90">{entry.riskNote}</td>
@@ -473,9 +465,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             title: t.sections.codeInspection,
             preview: (
               <span className="text-[#ECECF1]/85 truncate">
-                {isTr
-                  ? `${report.codeInspection.filesScanned} dosya, ${report.codeInspection.totalLinesScanned} kod satırı incelendi • ${report.codeInspection.findings.length} riskli satır`
-                  : `${report.codeInspection.filesScanned} file(s), ${report.codeInspection.totalLinesScanned} lines • ${report.codeInspection.findings.length} hit(s)`}
+                {localizeText(
+                  language,
+                  `${report.codeInspection.filesScanned} file(s), ${report.codeInspection.totalLinesScanned} lines • ${report.codeInspection.findings.length} hit(s)`,
+                  `${report.codeInspection.filesScanned} dosya, ${report.codeInspection.totalLinesScanned} kod satırı incelendi • ${report.codeInspection.findings.length} riskli satır`,
+                )}
               </span>
             ),
             body: (
@@ -484,9 +478,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                   report.codeInspection.decodedLayers.length > 0 && (
                     <div className="space-y-2">
                       <div className="text-[12px] font-semibold text-[#A78BFA]">
-                        {isTr
-                          ? `Çözülen Gizli Katmanlar (${report.codeInspection.decodedLayers.length})`
-                          : `Decoded Hidden Layers (${report.codeInspection.decodedLayers.length})`}
+                        {localizeText(
+                          language,
+                          `Decoded Hidden Layers (${report.codeInspection.decodedLayers.length})`,
+                          `Çözülen Gizli Katmanlar (${report.codeInspection.decodedLayers.length})`,
+                        )}
                       </div>
                       {report.codeInspection.decodedLayers.map((layer, idx) => (
                         <div
@@ -513,9 +509,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
 
                 {report.codeInspection.findings.length === 0 ? (
                   <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630] text-[#22C55E]">
-                    {isTr
-                      ? `${report.codeInspection.totalLinesScanned} satır kaynak kod ve betik satır bazlı incelendi; şüpheli komut enjeksiyonu veya gizli veri sızdırma kalıbı bulunmadı.`
-                      : `Inspected ${report.codeInspection.totalLinesScanned} line(s); no suspicious script injection or exfiltration patterns found.`}
+                    {localizeText(
+                      language,
+                      `Inspected ${report.codeInspection.totalLinesScanned} line(s); no suspicious script injection or exfiltration patterns found.`,
+                      `${report.codeInspection.totalLinesScanned} satır kaynak kod ve betik satır bazlı incelendi; şüpheli komut enjeksiyonu veya gizli veri sızdırma kalıbı bulunmadı.`,
+                    )}
                   </div>
                 ) : (
                   report.codeInspection.findings.map((hit, idx) => (
@@ -609,9 +607,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           )}
           {report.behaviorHighlights.length === 0 && !report.aiInvestigation?.behaviorNarrative && (
             <div className="text-[#9295A3]">
-              {isTr
-                ? "Statik yetenek taramasında veya bulut sandbox kayıtlarında yüksek riskli davranış kümesi bulunmadı."
-                : "No behavioral artifacts were recorded in static capabilities or cloud sandbox summaries."}
+              {localizeText(language, "No behavioral artifacts were recorded in static capabilities or cloud sandbox summaries.", "Statik yetenek taramasında veya bulut sandbox kayıtlarında yüksek riskli davranış kümesi bulunmadı.")}
             </div>
           )}
         </div>
@@ -655,9 +651,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           {report.targetedDataHighlights.length === 0 &&
             !report.aiInvestigation?.targetedDataNarrative && (
               <div className="text-[#9295A3]">
-                {isTr
-                  ? "Statik incelemede kişisel verileri veya tarayıcı/kimlik bilgilerini hedefleyen doğrudan bir iz görülmedi."
-                  : "No sensitive personal data paths or credential-store indicators matched static inspection."}
+                {localizeText(language, "No sensitive personal data paths or credential-store indicators matched static inspection.", "Statik incelemede kişisel verileri veya tarayıcı/kimlik bilgilerini hedefleyen doğrudan bir iz görülmedi.")}
               </div>
             )}
         </div>
@@ -708,9 +702,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             </div>
           ) : (
             <div className="text-[#9295A3]">
-              {isTr
-                ? "Statik metinlerde veya sandbox kayıtlarında harici alan adı / IP adresi görülmedi."
-                : "No domains, IPs, or URLs observed in static strings or sandbox telemetry."}
+              {localizeText(language, "No domains, IPs, or URLs observed in static strings or sandbox telemetry.", "Statik metinlerde veya sandbox kayıtlarında harici alan adı / IP adresi görülmedi.")}
             </div>
           )}
         </div>
@@ -776,22 +768,22 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             <>
               <div className="grid grid-cols-4 gap-3 text-center">
                 <StatBox
-                  label={isTr ? "Zararlı" : "Malicious"}
+                  label={localizeText(language, "Malicious", "Zararlı")}
                   value={report.virustotal.maliciousCount}
                   color="text-[#EF4444]"
                 />
                 <StatBox
-                  label={isTr ? "Şüpheli" : "Suspicious"}
+                  label={localizeText(language, "Suspicious", "Şüpheli")}
                   value={report.virustotal.suspiciousCount}
                   color="text-[#F59E0B]"
                 />
                 <StatBox
-                  label={isTr ? "Tespit Yok" : "Undetected"}
+                  label={localizeText(language, "Undetected", "Tespit Yok")}
                   value={report.virustotal.undetectedCount}
                   color="text-[#9295A3]"
                 />
                 <StatBox
-                  label={isTr ? "Toplam Motor" : "Total Engines"}
+                  label={localizeText(language, "Total Engines", "Toplam Motor")}
                   value={report.virustotal.totalEngines}
                   color="text-[#ECECF1]"
                 />
@@ -801,9 +793,9 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                   <table className="w-full text-left text-[12px]">
                     <thead className="bg-[#0C0D12] text-[#9295A3]">
                       <tr>
-                        <th className="px-3 py-2">{isTr ? "Güvenlik Motoru" : "Vendor"}</th>
-                        <th className="px-3 py-2">{isTr ? "Kategori" : "Category"}</th>
-                        <th className="px-3 py-2">{isTr ? "Tespit Adı" : "Detection Name"}</th>
+                        <th className="px-3 py-2">{localizeText(language, "Vendor", "Güvenlik Motoru")}</th>
+                        <th className="px-3 py-2">{localizeText(language, "Category", "Kategori")}</th>
+                        <th className="px-3 py-2">{localizeText(language, "Detection Name", "Tespit Adı")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#252630]">
@@ -846,24 +838,24 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           )}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
-              <div className="text-[11.5px] text-[#9295A3]">{isTr ? "Dil" : "Language"}</div>
+              <div className="text-[11.5px] text-[#9295A3]">{localizeText(language, "Language", "Dil")}</div>
               <div className="mt-1">
-                {report.technicalOrigin.programmingLanguage || (isTr ? "Belirlenemedi" : "Undetermined")}
+                {report.technicalOrigin.programmingLanguage || (localizeText(language, "Undetermined", "Belirlenemedi"))}
               </div>
             </div>
             <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
-              <div className="text-[11.5px] text-[#9295A3]">{isTr ? "Derleyici" : "Compiler"}</div>
+              <div className="text-[11.5px] text-[#9295A3]">{localizeText(language, "Compiler", "Derleyici")}</div>
               <div className="mt-1">
-                {report.technicalOrigin.compiler || (isTr ? "Belirlenemedi" : "Undetermined")}
+                {report.technicalOrigin.compiler || (localizeText(language, "Undetermined", "Belirlenemedi"))}
               </div>
             </div>
             <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
               <div className="text-[11.5px] text-[#9295A3]">
-                {isTr ? "Paketleyici / Koruma" : "Packer / Protector"}
+                {localizeText(language, "Packer / Protector", "Paketleyici / Koruma")}
               </div>
               <div className="mt-1">
                 {report.technicalOrigin.packerOrProtector ||
-                  (isTr ? "Tespit edilmedi" : "None detected")}
+                  (localizeText(language, "None detected", "Tespit edilmedi"))}
               </div>
             </div>
           </div>
@@ -892,12 +884,12 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
         <div className="space-y-3 text-[13px] selectable">
           <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
             <span className="font-medium text-[#ECECF1]">
-              {isTr ? "Yanlış Alarm Olasılığı: " : "Likelihood: "}
+              {localizeText(language, "Likelihood: ", "Yanlış Alarm Olasılığı: ")}
             </span>
             <span className="text-[#A78BFA]">{report.falsePositiveAssessment.likelihood}</span>
             <p className="text-[#9295A3] mt-1">{report.falsePositiveAssessment.conclusion}</p>
             <p className="text-[#9295A3] mt-1">
-              {isTr ? "Tetiklenme bağlamı: " : "Trigger context: "}
+              {localizeText(language, "Trigger context: ", "Tetiklenme bağlamı: ")}
               {report.falsePositiveAssessment.likelyTriggerReason}
             </p>
           </div>
@@ -907,7 +899,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
           <div className="grid grid-cols-2 gap-3">
             <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
               <div className="text-[12px] font-medium text-[#22C55E] mb-1.5">
-                {isTr ? "Yanlış Alarmı Destekleyen İzler" : "Supporting False-Positive Context"}
+                {localizeText(language, "Supporting False-Positive Context", "Yanlış Alarmı Destekleyen İzler")}
               </div>
               {report.falsePositiveAssessment.supportingFpEvidence.length > 0 ? (
                 <ul className="list-disc pl-4 space-y-1 text-[12px] text-[#9295A3]">
@@ -917,13 +909,13 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                 </ul>
               ) : (
                 <div className="text-[12px] text-[#9295A3]">
-                  {isTr ? "Kayıtlı gösterge yok." : "None recorded."}
+                  {localizeText(language, "None recorded.", "Kayıtlı gösterge yok.")}
                 </div>
               )}
             </div>
             <div className="p-3 rounded-lg bg-[#0C0D12] border border-[#252630]">
               <div className="text-[12px] font-medium text-[#EF4444] mb-1.5">
-                {isTr ? "Zararlı / Çelişen Kanıtlar" : "Contradicting / Malicious Evidence"}
+                {localizeText(language, "Contradicting / Malicious Evidence", "Zararlı / Çelişen Kanıtlar")}
               </div>
               {report.falsePositiveAssessment.contradictingEvidence.length > 0 ? (
                 <ul className="list-disc pl-4 space-y-1 text-[12px] text-[#9295A3]">
@@ -933,7 +925,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                 </ul>
               ) : (
                 <div className="text-[12px] text-[#9295A3]">
-                  {isTr ? "Kayıtlı gösterge yok." : "None recorded."}
+                  {localizeText(language, "None recorded.", "Kayıtlı gösterge yok.")}
                 </div>
               )}
             </div>
@@ -1037,15 +1029,11 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                     {report.fileIdentity.sha256.slice(-10)}
                   </div>
                   <div>
-                    {isTr ? "İmza:" : "Signed:"}{" "}
+                    {localizeText(language, "Signed:", "İmza:")}{" "}
                     {report.signatureInfo?.signatureValid
-                      ? isTr
-                        ? "Geçerli"
-                        : "Yes (Valid)"
-                      : isTr
-                      ? "Yok / Doğrulanmadı"
-                      : "No"}{" "}
-                    | {isTr ? "Analiz:" : "Analyzed:"}{" "}
+                      ? localizeText(language, "Yes (Valid)", "Geçerli")
+                      : localizeText(language, "No", "Yok / Doğrulanmadı")}{" "}
+                    | {localizeText(language, "Analyzed:", "Analiz:")}{" "}
                     {new Date(report.createdAt).toLocaleString(localeTags[language])}
                   </div>
                 </div>
@@ -1055,9 +1043,9 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                   <div>
                     {formatBytes(report.folderDetails.totalBytesScanned)} |{" "}
                     {report.folderDetails.filesScanned}{" "}
-                    {isTr ? "dosya" : "files"} |{" "}
+                    {localizeText(language, "files", "dosya")} |{" "}
                     {report.folderDetails.totalLinesScanned}{" "}
-                    {isTr ? "kod satırı" : "lines"}
+                    {localizeText(language, "lines", "kod satırı")}
                   </div>
                 </div>
               )}
@@ -1133,7 +1121,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                 className="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1C1D26] hover:bg-[#252630] border border-[#252630] text-[12px] text-[#ECECF1] cursor-pointer"
               >
                 <Copy className="w-3.5 h-3.5" />
-                {isTr ? "Kopyala" : "Copy"}
+                {localizeText(language, "Copy", "Kopyala")}
               </button>
             </div>
             <button
@@ -1202,7 +1190,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
             >
               <div className="space-y-0.5">
                 <div className="font-semibold">
-                  {isTr ? "Truva Atı (Trojan) / Hile-Mod Ayrımı" : "Trojan vs. Mod/Tool Check"}
+                  {localizeText(language, "Trojan vs. Mod/Tool Check", "Truva Atı (Trojan) / Hile-Mod Ayrımı")}
                 </div>
                 <div className="text-[#ECECF1]/90">
                   {report.verdict.trojanAssessment.classificationSummary}

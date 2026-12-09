@@ -24,7 +24,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SECURITY.md](docs/SEC
 
 ## Languages
 
-The interface and AI-generated narrative support Turkish, English, Spanish, French, German, Brazilian Portuguese, Italian, Russian, Simplified Chinese, Japanese, Korean, Hindi, and Arabic. The main navigation, analysis actions, safety notes, history headings, and verdict labels are translated offline. Detailed technical copy in the report and settings still falls back to English for locales other than Turkish and English. AI narrative language follows the selected locale. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) before adding or changing a locale.
+The interface and AI-generated narrative support Turkish, English, Spanish, French, German, Brazilian Portuguese, Italian, Russian, Simplified Chinese, Japanese, Korean, Hindi, and Arabic. Main navigation, analysis actions, safety notices, settings, report headings, history, and verdict labels are translated offline. Detailed technical findings in reports still fall back to English for locales other than Turkish and English. AI narrative language follows the selected locale. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) before adding or changing a locale.
 
 ## Development & Build
 

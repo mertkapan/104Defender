@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { FileText, FolderOpen, Link2, Search, Trash2 } from "lucide-react";
 import { getTranslations, localeTags, type Language } from "../i18n/translations";
+import { localizeText } from "../i18n/inline";
 import type { HistoryRecord } from "../types/defender";
 import { riskDisplay, verdictDisplay } from "../utils/format";
 
@@ -83,20 +84,12 @@ export const History: React.FC<HistoryProps> = ({
               }`}
             >
               {vf === "all"
-                ? language === "tr"
-                  ? "Tümü"
-                  : "All"
+                ? localizeText(language, "All", "Tümü")
                 : vf === "safe"
-                ? language === "tr"
-                  ? "Temiz"
-                  : "Safe"
+                ? localizeText(language, "Safe", "Temiz")
                 : vf === "suspicious"
-                ? language === "tr"
-                  ? "Şüpheli"
-                  : "Suspicious"
-                : language === "tr"
-                ? "Zararlı"
-                : "Malicious"}
+                ? localizeText(language, "Suspicious", "Şüpheli")
+                : localizeText(language, "Malicious", "Zararlı")}
             </button>
           ))}
 
@@ -114,13 +107,9 @@ export const History: React.FC<HistoryProps> = ({
               }`}
             >
               {tf === "file"
-                ? language === "tr"
-                  ? "Dosya"
-                  : "File"
+                ? localizeText(language, "File", "Dosya")
                 : tf === "folder"
-                ? language === "tr"
-                  ? "Klasör"
-                  : "Folder"
+                ? localizeText(language, "Folder", "Klasör")
                 : "URL"}
             </button>
           ))}
@@ -145,14 +134,14 @@ export const History: React.FC<HistoryProps> = ({
                 }}
                 className="px-3 py-1.5 rounded-lg bg-[#EF4444] text-white text-[12px] font-medium cursor-pointer"
               >
-                {language === "tr" ? "Onayla" : "Confirm"}
+                {localizeText(language, "Confirm", "Onayla")}
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmClear(false)}
                 className="px-2.5 py-1.5 rounded-lg bg-[#1C1D26] text-[12px] text-[#9295A3] cursor-pointer"
               >
-                {language === "tr" ? "İptal" : "Cancel"}
+                {localizeText(language, "Cancel", "İptal")}
               </button>
             </div>
           )}

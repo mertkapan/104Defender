@@ -33,11 +33,24 @@ function loadTypeScript(relativePath) {
 }
 
 const { getTranslations, languageOptions, localeTags } = loadTypeScript("src/i18n/translations.ts");
+const { getInlineLocaleCoverage, localizeText } = loadTypeScript("src/i18n/inline.ts");
 const { riskDisplay, verdictDisplay } = loadTypeScript("src/utils/format.ts");
 const languages = languageOptions.map(({ value }) => value);
+const localeComponents = [
+  "src/layouts/AppShell.tsx",
+  "src/pages/AnalysisProgress.tsx",
+  "src/pages/AnalysisReport.tsx",
+  "src/pages/History.tsx",
+  "src/pages/NewAnalysis.tsx",
+  "src/pages/Settings.tsx",
+];
 
 assert.equal(languages.length, 13, "the language picker should expose every supported locale");
 assert.equal(new Set(languages).size, languages.length, "locale codes should be unique");
+for (const relativePath of localeComponents) {
+  const source = readFileSync(path.join(root, relativePath), "utf8");
+  assert.doesNotMatch(source, /\bisTr\s*\?|language\s*===\s*["']tr["']/, `${relativePath}: inline bilingual branches bypass the locale catalog`);
+}
 
 for (const locale of languages) {
   const t = getTranslations(locale);
@@ -51,8 +64,16 @@ for (const locale of languages) {
   assert.ok(verdictDisplay("MALICIOUS", locale).label, `${locale}: malicious verdict label is missing`);
   assert.ok(riskDisplay("high", locale).label, `${locale}: risk label is missing`);
   assert.ok(new Intl.DateTimeFormat(localeTags[locale]).format(new Date(0)));
+  if (locale !== "en" && locale !== "tr") {
+    const coverage = getInlineLocaleCoverage(locale);
+    assert.equal(coverage.translated, coverage.total, `${locale}: settings copy is incomplete`);
+  }
 }
 
 assert.equal(getTranslations("unknown").nav.newAnalysis, getTranslations("en").nav.newAnalysis);
 assert.equal(verdictDisplay("MALICIOUS", "unknown").label, verdictDisplay("MALICIOUS", "en").label);
-console.log(`Validated ${languages.length} locale catalogs, safety notices, report/history labels, verdicts, and date locales.`);
+assert.equal(localizeText("tr", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Yapay Zekâ Sağlayıcıları");
+assert.equal(localizeText("es", "AI Providers", "Yapay Zekâ Sağlayıcıları"), "Proveedores de IA");
+assert.equal(localizeText("ja", "PE Structure", "PE Yapısı"), "PE 構造");
+assert.equal(localizeText("ar", "Supporting False-Positive Context", "Yanlış Alarmı Destekleyen İzler"), "مؤشرات تدعم احتمال الإنذار الكاذب");
+console.log(`Validated ${languages.length} locale catalogs, settings/report copy, safety notices, verdicts, and date locales.`);

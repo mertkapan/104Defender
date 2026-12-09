@@ -3,6 +3,7 @@ import { Clock, FileText, Minus, Settings, Square, X } from "lucide-react";
 import logoImg from "../assets/logo.png";
 import { api } from "../services/tauri";
 import { getTranslations, type Language } from "../i18n/translations";
+import { localizeText } from "../i18n/inline";
 
 export type NavTab = "new" | "history" | "settings";
 
@@ -70,7 +71,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         </nav>
 
         <div className="px-4 py-3 border-t border-[#252630]/60 text-[11px] text-[#9295A3]/70">
-          v0.1.0 • {language === "tr" ? "Statik Analiz Motoru" : "Static Engine"}
+          v0.1.0 • {localizeText(language, "Static Engine", "Statik Analiz Motoru")}
         </div>
       </aside>
 
