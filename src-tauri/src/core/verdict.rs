@@ -102,7 +102,7 @@ fn is_runtime_script_path(path: &str) -> bool {
 }
 
 pub fn evaluate_verdict(ctx: &VerdictContext<'_>) -> (VerdictResult, FalsePositiveAssessment) {
-    let is_tr = !ctx.language.eq_ignore_ascii_case("en");
+    let is_tr = ctx.language.eq_ignore_ascii_case("tr");
     let mut score: i32 = 0;
     let mut rationale = Vec::new();
     let mut trojan_indicators = Vec::new();

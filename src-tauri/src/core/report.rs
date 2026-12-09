@@ -38,7 +38,7 @@ pub fn build_analysis_report(
     analysis_limitations: Vec<String>,
     ai_investigation: Option<AiInvestigationOutput>,
 ) -> AnalysisReport {
-    let is_tr = !language.eq_ignore_ascii_case("en");
+    let is_tr = language.eq_ignore_ascii_case("tr");
     let mut behavior_highlights = Vec::new();
     let mut targeted_data_highlights = Vec::new();
     let mut network_indicators = Vec::new();

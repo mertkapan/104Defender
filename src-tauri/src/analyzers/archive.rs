@@ -138,7 +138,7 @@ pub fn inspect_zip_deep(
     lang: &str,
     extra_rules_dir: Option<&Path>,
 ) -> Result<ArchiveInspection, String> {
-    let is_tr = lang != "en";
+    let is_tr = lang.eq_ignore_ascii_case("tr");
     let file = File::open(path).map_err(|e| format!("Failed to open archive: {e}"))?;
     let mut archive =
         zip::ZipArchive::new(file).map_err(|e| format!("Invalid ZIP archive: {e}"))?;
@@ -373,7 +373,7 @@ pub async fn inspect_with_seven_zip(
     limits: &SecurityLimits,
     cancel: CancellationToken,
 ) -> Result<Option<ArchiveInspection>, String> {
-    let is_tr = lang != "en";
+    let is_tr = lang.eq_ignore_ascii_case("tr");
     let exe =
         match resolve_allowlisted_tool(AllowedTool::SevenZip, configured_7z, resources_tools_dir) {
             Some(p) => p,
