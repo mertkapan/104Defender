@@ -1,3 +1,5 @@
+import type { Language } from "../i18n/translations";
+
 export type AnalysisTargetKind = "file" | "url" | "folder";
 
 export type AnalysisStageId =
@@ -483,7 +485,7 @@ export type SecretKeyKind =
   | "custom_ai";
 
 export interface AppSettings {
-  language: "en" | "tr";
+  language: Language;
   activeAiProvider: AiProviderKind;
   antigravityModel: string;
   openaiModel: string;

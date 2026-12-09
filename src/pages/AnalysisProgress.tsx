@@ -9,7 +9,7 @@ import {
   MinusCircle,
   ShieldCheck,
 } from "lucide-react";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, type Language } from "../i18n/translations";
 import type {
   AnalysisLogEvent,
   AnalysisProgressEvent,
@@ -41,7 +41,7 @@ export const AnalysisProgress: React.FC<AnalysisProgressProps> = ({
   logs,
   onCancel,
 }) => {
-  const t = translations[language].progress;
+  const t = getTranslations(language).progress;
   const [logsExpanded, setLogsExpanded] = useState(false);
   const [liveElapsedMs, setLiveElapsedMs] = useState(progress.elapsedMs);
 

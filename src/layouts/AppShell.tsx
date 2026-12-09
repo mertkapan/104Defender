@@ -2,7 +2,7 @@ import React from "react";
 import { Clock, FileText, Minus, Settings, Square, X } from "lucide-react";
 import logoImg from "../assets/logo.png";
 import { api } from "../services/tauri";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, type Language } from "../i18n/translations";
 
 export type NavTab = "new" | "history" | "settings";
 
@@ -19,7 +19,7 @@ export const AppShell: React.FC<AppShellProps> = ({
   language,
   children,
 }) => {
-  const t = translations[language].nav;
+  const t = getTranslations(language).nav;
 
   const navItems: { id: NavTab; label: string; icon: React.ReactNode }[] = [
     { id: "new", label: t.newAnalysis, icon: <FileText className="w-4 h-4" /> },

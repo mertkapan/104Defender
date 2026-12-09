@@ -39,6 +39,9 @@ jobs:
       - name: Typecheck and build frontend
         run: npm run build
 
+      - name: Verify localization catalogs
+        run: npm run test:locales
+
       - name: Check Rust formatting
         run: cargo fmt --check
         working-directory: src-tauri

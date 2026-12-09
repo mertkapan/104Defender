@@ -61,7 +61,7 @@ pub struct ToolPathsConfig {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AppSettings {
-    pub language: String, // "en" | "tr"
+    pub language: String, // BCP-47 UI locale, currently en/tr/es/fr/de/pt-BR/it/ru/zh-CN/ja/ko/hi/ar
     pub active_ai_provider: AiProviderKind,
     pub antigravity_model: String,
     pub openai_model: String,

@@ -29,11 +29,7 @@ pub fn build_investigation_prompt(
     evidence: &[EvidenceItem],
     limitations: &[String],
 ) -> String {
-    let target_lang = if language == "tr" {
-        "Turkish (Türkçe)"
-    } else {
-        "English"
-    };
+    let target_lang = target_language_name(language);
 
     let identity_json = if sharing.send_file_identity {
         file_identity.map(|fi| {
@@ -202,4 +198,48 @@ Return a single JSON object with keys:
 executive_summary, what_is_this_file, behavior_narrative, targeted_data_narrative, network_narrative, developer_traces_narrative, false_positive_narrative, limitations_narrative, recommendations (array of strings), referenced_evidence_ids (array of strings)."#,
         verdict_cat = verdict.category.as_str()
     )
+}
+
+fn target_language_name(language: &str) -> &'static str {
+    match language.trim().to_ascii_lowercase().as_str() {
+        "tr" => "Turkish (Türkçe)",
+        "es" => "Spanish (Español)",
+        "fr" => "French (Français)",
+        "de" => "German (Deutsch)",
+        "pt-br" => "Brazilian Portuguese (Português do Brasil)",
+        "it" => "Italian (Italiano)",
+        "ru" => "Russian (Русский)",
+        "zh-cn" => "Simplified Chinese (简体中文)",
+        "ja" => "Japanese (日本語)",
+        "ko" => "Korean (한국어)",
+        "hi" => "Hindi (हिन्दी)",
+        "ar" => "Arabic (العربية)",
+        _ => "English",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::target_language_name;
+
+    #[test]
+    fn maps_supported_report_languages_and_defaults_safely() {
+        for (locale, expected) in [
+            ("tr", "Turkish (Türkçe)"),
+            ("es", "Spanish (Español)"),
+            ("fr", "French (Français)"),
+            ("de", "German (Deutsch)"),
+            ("pt-BR", "Brazilian Portuguese (Português do Brasil)"),
+            ("it", "Italian (Italiano)"),
+            ("ru", "Russian (Русский)"),
+            ("zh-CN", "Simplified Chinese (简体中文)"),
+            ("ja", "Japanese (日本語)"),
+            ("ko", "Korean (한국어)"),
+            ("hi", "Hindi (हिन्दी)"),
+            ("ar", "Arabic (العربية)"),
+        ] {
+            assert_eq!(target_language_name(locale), expected, "locale {locale}");
+        }
+        assert_eq!(target_language_name("unknown"), "English");
+    }
 }

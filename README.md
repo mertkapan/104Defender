@@ -22,6 +22,10 @@ Instead of merely displaying raw antivirus detection counts, 104Defender perform
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/SECURITY.md](docs/SECURITY.md).
 
+## Languages
+
+The interface and AI-generated narrative support Turkish, English, Spanish, French, German, Brazilian Portuguese, Italian, Russian, Simplified Chinese, Japanese, Korean, Hindi, and Arabic. The main navigation, analysis actions, safety notes, history headings, and verdict labels are translated offline. Detailed technical copy in the report and settings still falls back to English for locales other than Turkish and English. AI narrative language follows the selected locale. See [docs/LOCALIZATION.md](docs/LOCALIZATION.md) before adding or changing a locale.
+
 ## Development & Build
 
 ### Prerequisites
@@ -40,6 +44,9 @@ npm install
 
 # Run frontend typecheck + production bundle
 npm run build
+
+# Verify bundled locale catalogs
+npm run test:locales
 
 # Run Rust tests
 cd src-tauri

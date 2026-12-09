@@ -18,7 +18,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { api } from "../services/tauri";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, languageOptions, type Language } from "../i18n/translations";
 import type {
   AiProviderKind,
   ApiKeyPresence,
@@ -62,7 +62,7 @@ export const Settings: React.FC<SettingsProps> = ({
   onSettingsUpdated,
 }) => {
   const isTr = language === "tr";
-  const t = translations[language].settings;
+  const t = getTranslations(language).settings;
   const [section, setSection] = useState<SettingsSection>("ai");
   const [draft, setDraft] = useState<AppSettings>(settings);
   const [presence, setPresence] = useState<ApiKeyPresence>({
@@ -930,14 +930,20 @@ export const Settings: React.FC<SettingsProps> = ({
                 <select
                   value={draft.language}
                   onChange={(e) =>
-                    setDraft({ ...draft, language: e.target.value as "en" | "tr" })
+                    setDraft({ ...draft, language: e.target.value as Language })
                   }
                   className="px-3.5 py-2 rounded-lg bg-[#0C0D12] border border-[#252630] text-[13px] text-[#ECECF1]"
                 >
-                  <option value="tr">Türkçe</option>
-                  <option value="en">English (United States)</option>
+                  {languageOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
                 </select>
               </div>
+              <p className="text-[11px] leading-relaxed text-[#777A89]">
+                {t.languageCoverage}
+              </p>
             </div>
           )}
 

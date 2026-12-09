@@ -7,7 +7,7 @@ import { AnalysisReport } from "./pages/AnalysisReport";
 import { History } from "./pages/History";
 import { Settings } from "./pages/Settings";
 import { api } from "./services/tauri";
-import { translations } from "./i18n/translations";
+import { getTranslations } from "./i18n/translations";
 import type {
   AnalysisLogEvent,
   AnalysisProgressEvent,
@@ -77,9 +77,14 @@ export const App: React.FC = () => {
       const list = await api.listHistory();
       setHistory(list);
     } catch {
-      setErrorBanner(translations[settings.language].history.loadFailed);
+      setErrorBanner(getTranslations(settings.language).history.loadFailed);
     }
   };
+
+  useEffect(() => {
+    document.documentElement.lang = settings.language;
+    document.documentElement.dir = settings.language === "ar" ? "rtl" : "ltr";
+  }, [settings.language]);
 
   useEffect(() => {
     void api

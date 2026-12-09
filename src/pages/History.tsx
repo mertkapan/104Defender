@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { FileText, FolderOpen, Link2, Search, Trash2 } from "lucide-react";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, localeTags, type Language } from "../i18n/translations";
 import type { HistoryRecord } from "../types/defender";
 import { riskDisplay, verdictDisplay } from "../utils/format";
 
@@ -23,7 +23,7 @@ export const History: React.FC<HistoryProps> = ({
   onDeleteItem,
   onClearAll,
 }) => {
-  const t = translations[language].history;
+  const t = getTranslations(language).history;
   const [search, setSearch] = useState("");
   const [verdictFilter, setVerdictFilter] = useState<VerdictFilter>("all");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
@@ -204,7 +204,7 @@ export const History: React.FC<HistoryProps> = ({
                       </div>
                     </td>
                     <td className="py-3 px-4 text-[#9295A3] whitespace-nowrap">
-                      {new Date(rec.createdAt).toLocaleString()}
+                      {new Date(rec.createdAt).toLocaleString(localeTags[language])}
                     </td>
                     <td className="py-3 px-4 text-[#ECECF1]/90">{rec.threatType}</td>
                     <td className="py-3 px-4">

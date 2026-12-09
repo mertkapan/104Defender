@@ -24,7 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { api } from "../services/tauri";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, localeTags, type Language } from "../i18n/translations";
 import type { AnalysisReport as ReportModel } from "../types/defender";
 import { formatBytes, riskDisplay, verdictDisplay } from "../utils/format";
 
@@ -54,7 +54,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
   report,
   onNewAnalysis,
 }) => {
-  const t = translations[language].report;
+  const t = getTranslations(language).report;
   const isTr = language === "tr";
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     executive: true,
@@ -1046,7 +1046,7 @@ export const AnalysisReport: React.FC<AnalysisReportProps> = ({
                       ? "Yok / Doğrulanmadı"
                       : "No"}{" "}
                     | {isTr ? "Analiz:" : "Analyzed:"}{" "}
-                    {new Date(report.createdAt).toLocaleString()}
+                    {new Date(report.createdAt).toLocaleString(localeTags[language])}
                   </div>
                 </div>
               )}

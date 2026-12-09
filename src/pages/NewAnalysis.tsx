@@ -3,7 +3,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { FileText, FolderOpen, Link2, Loader2, Lock, ShieldCheck, Upload, X } from "lucide-react";
 import { api } from "../services/tauri";
-import { translations, type Language } from "../i18n/translations";
+import { getTranslations, type Language } from "../i18n/translations";
 import type { FilePreviewInfo } from "../types/defender";
 import { formatBytes } from "../utils/format";
 
@@ -16,7 +16,7 @@ export const NewAnalysis: React.FC<NewAnalysisProps> = ({
   language,
   onAnalysisStarted,
 }) => {
-  const t = translations[language].home;
+  const t = getTranslations(language).home;
 
   const [selectedFile, setSelectedFile] = useState<FilePreviewInfo | null>(null);
   const [urlInput, setUrlInput] = useState("");
