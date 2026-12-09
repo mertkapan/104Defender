@@ -62,4 +62,3 @@ cargo +stable-x86_64-pc-windows-gnu test --locked --manifest-path tests/core-reg
 Read the [security policy](SECURITY.md) before reporting a vulnerability. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for development, testing, and pull request
 guidance.
-
