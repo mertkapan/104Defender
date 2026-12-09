@@ -305,4 +305,3 @@ mod tests {
         assert!(!signature_valid);
     }
 }
-
